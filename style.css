@@ -1,0 +1,133 @@
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;background:#041357;color:var(--ink);font:500 16px Inter,sans-serif;
+  --ink:#fff;--inverse:#14223b;--tint:rgb(110 153 230 / .19);--shade:rgb(1 17 62 / .64);
+  --size:min(60dvh,43vw);
+  --fade-in:.21s;
+  --fade-out:.12s;
+  --shadow:0 2px 9px var(--shade);
+  --cycle:2.4s;
+  transition:color var(--cycle) ease-in-out;
+}
+body.day{--ink:#10233e;--inverse:white;--tint:rgb(255 255 255 / .55);--shade:rgb(255 255 255 / .8)}
+button,a{font:inherit;color:inherit;padding:0;border:none;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #ffbe44;outline-offset:4px}
+main,.scenery,.morning,section{position:absolute;inset:0;overflow:hidden}
+main{height:100dvh;isolation:isolate;user-select:none}
+svg{display:block;width:1em;height:1em;flex-shrink:0}
+svg:not(h1 svg,.sky svg){stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.defs{position:absolute;width:0;height:0}
+img{display:block;width:100%;pointer-events:none}
+.script{font:700 clamp(21px,3.4dvh,36px)/1 Caveat,cursive;text-shadow:var(--shadow)}
+small{font:700 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+/* One reversible timeline keeps the sky, terrain and light in sync on rapid clicks. */
+@property --daylight{syntax:"<number>";inherits:true;initial-value:0}
+.scenery{
+  --daylight:0;
+  --dawn:clamp(0,(var(--daylight) - .14) / .72,1);
+  background:url(assets/hyderabad-night.webp) center/100% 100%;z-index:-2;
+  transition:--daylight var(--cycle) linear;
+}
+.day .scenery{--daylight:1}
+.morning{background:url(assets/hyderabad-day.webp) center/100% 100%;opacity:var(--dawn)}
+.stars{opacity:calc(1 - var(--dawn) * 1.6)}
+.twilight{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 62% 35% at 65% 69%,#fff3ab 0%,#ff994d99 36%,transparent 85%),
+             linear-gradient(#371c68aa,#e9608c88 43%,#ff965ca6 63%,#f5856533 78%,#3c1e5b55);
+  opacity:calc(4 * var(--dawn) * (1 - var(--dawn)));
+}
+.scenery:after{content:"";position:absolute;inset:0;pointer-events:none;background:transparent;transition:background var(--fade-in)}
+body:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(0 16 61 / .35)}
+body.day:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(244 251 255 / .33)}
+body[data-view=experience] .scenery:after{
+  background:linear-gradient(100deg, #00103d66 40%, #001032c9 90%);
+}
+body.day[data-view=experience] .scenery:after{
+  background:linear-gradient(100deg, #f4fbff55 40%, #f4fbffcf 90%);
+}
+.stars i,.reflections i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px #74bdff;animation:shine 4s ease infinite alternate}
+.stars .bright:before,.stars .bright:after{content:"";position:absolute;inset:-6px 1px;background:linear-gradient(transparent,white,transparent)}
+.stars .bright:after{rotate:90deg}
+.reflections i{background:#fffadd;box-shadow:0 0 6px 1px #ffdc9b99;animation:glint 3s ease-in-out infinite}
+@keyframes shine{0%,25%{opacity:.12}100%{opacity:.97}}
+@keyframes glint{0%,35%,100%{opacity:0;scale:.35 1}65%{opacity:.88;scale:1 1}}
+.sky{position:absolute;top:10%;left:72%;translate:-50%;width:min(8dvh,6vw);aspect-ratio:1;--travel:57dvh}
+.crescent,.sunlight{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  /* Accelerate toward the horizon and fade into the skyline. */
+  --drop:calc(var(--progress) * var(--progress) * (2 - var(--progress)));
+  translate:calc(var(--drift) * var(--progress)) calc(var(--travel) * var(--drop));
+  opacity:clamp(0,(1 - var(--progress)) * 7,1);
+  transition:scale .3s;
+}
+.crescent{
+  --progress:clamp(0,var(--daylight) / .52,1);
+  --drift:12vw;
+  filter:drop-shadow(0 0 11px #ffedb8);
+}
+.sunlight{
+  --progress:clamp(0,(1 - var(--daylight)) / .52,1);
+  --drift:-7vw;
+  border-radius:50%;background:radial-gradient(white,#fff7c7);
+  box-shadow:0 0 38px 10px #fff4c3;
+}
+.sky:hover>*{scale:1.1}
+
+/* Floating toolbar and gramophone */
+nav{
+  position:absolute;top:max(4dvh,env(safe-area-inset-top));left:50%;translate:-50%;z-index:6;
+  display:flex;gap:3px;align-items:center;border:1px solid #fff2;border-radius:40px;
+  padding:5px;background:var(--tint);box-shadow:0 4px 18px #001c5426;backdrop-filter:blur(18px);
+  transition:background var(--cycle) ease-in-out;
+}
+nav button,.icon,.actions>*,.back,.visit,#contact [data-link=email]{
+  display:inline-flex;gap:7px;align-items:center;justify-content:center;
+  white-space:nowrap;border-radius:30px;font-size:13px;font-weight:600;
+  height:34px;padding:0 15px;transition:background .24s,color .24s,scale .24s;
+}
+nav button{opacity:.86}
+nav button:hover,nav button:focus-visible,.icon{background:#ffffff21;opacity:1}
+nav button[aria-current]:not(.brand),.back,.actions>*,.visit{background:var(--ink);color:var(--inverse);opacity:1}
+.brand{font-weight:750;opacity:1}
+.brand b{display:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.icon{width:34px;padding:0;font-size:17px}
+.day .icon{background:#12243d1c}
+.player{position:absolute;right:2%;top:3%;width:clamp(100px,18dvh,174px);z-index:3;touch-action:none;cursor:grab}
+.player:active{cursor:grabbing}
+.player img{width:93%;margin:auto;filter:drop-shadow(0 6px 7px #0007);transform-origin:50% 85%;transition:transform .2s;transform:perspective(500px) rotateY(var(--angle,0deg)) rotate(var(--lean,0deg))}
+.player[aria-checked=true] img{animation:bop 1.6s ease-in-out infinite alternate}
+@keyframes bop{from{rotate:-3deg}to{rotate:4deg}}
+.player .script{display:block;rotate:-4deg;font-size:clamp(14px,2.3dvh,21px);margin-top:7px;opacity:.9}
+
+/* Name and portrait */
+h1{position:absolute;width:85%;height:40%;left:7.5%;top:27%;margin:0;pointer-events:none;z-index:-1;transition:opacity var(--fade-in)}
+h1 svg{width:100%;height:100%;overflow:visible;font:400 271px Anton,sans-serif;filter:drop-shadow(0 7px 0 #cce6ff1a);transition:filter var(--cycle) ease-in-out}
+.day h1 svg{filter:brightness(1.25) drop-shadow(0 6px 0 #e0f5ff4f)}
+body:is([data-view=about],[data-view=contact],[data-view=experience]) h1{opacity:0}
+.hero{position:absolute;bottom:-2px;left:50%;translate:-50%;width:var(--size);height:var(--size);pointer-events:none}
+.figure{position:absolute;inset:0;height:100%}
+.figure{transform-origin:50% 100%;transform:translateX(var(--x,0)) rotate(var(--tilt,0deg));transition:transform .45s ease-out;filter:drop-shadow(0 0 1px #000) drop-shadow(2px 5px 9px #09112e40)}
+.face{position:absolute;inset:0 25% 33%;border-radius:50%;pointer-events:auto;z-index:1}
+body:not([data-view=home]) .face{display:none}
+.hint{position:absolute;left:68%;top:-6%;rotate:-7deg;white-space:nowrap;transition:opacity .2s}
+.hint svg{position:absolute;top:75%;right:65%;width:2.3em;height:1.5em}
+.hint svg,#shortcuts svg{filter:drop-shadow(0 1px 3px #03266344)}
+.face[aria-expanded=true]~.hint,body:not([data-view=home]) .hint{opacity:0}
+#shortcuts{position:absolute;inset:-24% -28% 29%;pointer-events:auto}
+#shortcuts button{position:absolute;font-size:clamp(24px,4dvh,40px);padding:10px;animation:enter .35s both;transition:scale .2s}
+#shortcuts button:hover,.actions>*:hover,.back:hover,.visit:hover{scale:1.07}
+#shortcuts svg{position:absolute;width:calc(var(--size)*.3);height:calc(var(--size)*.16);left:50%;top:95%;stroke-width:3;stroke-dasharray:220;animation:draw .5s ease both}
+@keyframes draw{from{stroke-dashoffset:220}}
+#shortcuts [data-go=about]{right:74%}
+#shortcuts [data-go=experience]{left:73%}
+#shortcuts [data-go=projects]{right:80%;top:25%}
+#shortcuts [data-go=contact]{left:80%;top:25%}
+#shortcuts [data-go=experience] svg,#shortcuts [data-go=contact] svg{left:auto;right:50%;scale:-1 1}
+#shortcuts [data-go=projects] svg,#shortcuts [data-go=contact] svg{top:78%}
+@keyframes enter{from{opacity:0;translate:0 12px}}

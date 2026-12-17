@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06195b">
+  <meta name="description" content="Jashwanth Reddy Karumudi, a backend software engineer in Hyderabad. Explore my work with Java, Spring Boot, AWS and live racing telemetry.">
+  <title>Jashwanth Reddy · Backend Engineer</title>
+  <link rel="icon" href="assets/portrait.webp">
+  <link rel="preload" href="assets/hyderabad-night.webp" as="image">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="views.css">
+  <script defer src="links.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="home">
+  <svg width="0" height="0" aria-hidden="true" class="defs">
+    <defs>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 14.1A10 10 0 0 1 9.9 2.2a10 10 0 1 0 11.9 11.9Z"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 150 76"><path d="M146 72Q108 3 9 15M26 3 7 15l19 9"/></symbol>
+      <symbol id="swoop" viewBox="0 0 150 76"><path d="M146 67Q60 75 8 10m3 22-3-22 21 5"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <div class="scenery">
+      <div class="morning"></div>
+      <div class="twilight"></div>
+      <div class="stars"></div><div class="reflections"></div>
+      <button class="sky" aria-label="Sunrise, switch to day mode">
+        <svg class="crescent" viewBox="0 0 60 60" aria-hidden="true"><path fill="#fff9df" d="M9 12a24 24 0 1 1 20 43A25 25 0 0 0 9 12"/></svg>
+        <span class="sunlight" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav aria-label="Portfolio">
+      <button data-go="home" class="brand" aria-label="Jashwanth, home"><i></i><span>Jashwanth</span><b>JR</b></button>
+      <button data-go="about">About</button>
+      <button data-go="experience">Experience</button>
+      <button data-go="projects">Projects</button>
+      <button data-go="contact">Contact</button>
+      <button class="icon theme" aria-label="Sunrise, switch to day mode"><svg><use href="#sun"/></svg></button>
+    </nav>
+    <h1 aria-label="Jashwanth">
+      <svg viewBox="0 0 1100 280" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="glass" x2="0" y2="1">
+            <stop stop-color="white" stop-opacity=".67"/>
+            <stop offset=".48" stop-color="#c8daff" stop-opacity=".32"/>
+            <stop offset="1" stop-color="white" stop-opacity=".63"/>
+          </linearGradient>
+        </defs>
+        <text x="550" y="253" text-anchor="middle" textLength="1090" lengthAdjust="spacingAndGlyphs" fill="url(#glass)" stroke="#fff" stroke-opacity=".28" stroke-width="1.4">JASHWANTH</text>
+      </svg>
+    </h1>
+    <div class="hero">
+      <img class="figure" src="assets/portrait.webp" alt="Jashwanth Reddy Karumudi" draggable="false">
+      <button class="face" aria-expanded="false" aria-controls="shortcuts" aria-label="Show portfolio shortcuts"></button>
+      <span class="hint script"><span>hover me</span><svg viewBox="0 0 65 38"><path d="M60 3Q55 33 5 28m11-10L5 28l13 7"/></svg></span>
+      <div id="shortcuts" hidden>
+        <button class="script" data-go="about">About<svg><use href="#arrow"/></svg></button>
+        <button class="script" data-go="experience">Experience<svg><use href="#arrow"/></svg></button>
+        <button class="script" data-go="projects">Projects<svg><use href="#swoop"/></svg></button>
+        <button class="script" data-go="contact">Contact<svg><use href="#swoop"/></svg></button>
+      </div>
+    </div>
+    <section id="about" inert aria-label="About">
+      <h2 class="left"><small>About</small>Hey, <br>I'm <br>Jashwanth</h2>
+      <div class="right">
+        <h3>Jashwanth Reddy Karumudi</h3>
+        <p>I'm a backend engineer in Hyderabad with 4+ years at Tata Consultancy Services. I build Java and Spring Boot services for telecom and payments.</p>
+        <p>Outside work, I turn live F1 telemetry into race insights and experiment with Spring AI.</p>
+        <div class="actions"><a data-link="resume" download>Résumé ↓</a></div>
+      </div>
+    </section>
+    <section id="experience" inert aria-label="Experience">
+      <header class="left">
+        <small>Experience</small>
+        <h2>Tata Consultancy Services</h2>
+        <p>Hyderabad, India · Dec 2021 – Present</p>
+      </header>
+      <div class="right timeline">
+        <details name="assignment" open>
+          <summary>
+            <span>Aug 2025 – Present</span>
+            <strong>My Vodafone Shop</strong>
+            Java Developer
+          </summary>
+          <ul>
+            <li>Adapted Vodafone’s Deel microservices for TPG and iiNet, reusing the same Java 21 services across brands.</li>
+            <li>Integrated external systems through Fusion. I used Java records and MapStruct to map each brand’s data into a common format.</li>
+            <li>Automated configuration updates with AWS Systems Manager Parameter Store so services could stay online during changes.</li>
+          </ul>
+        </details>
+        <details name="assignment">
+          <summary>
+            <span>Jan 2023 – Present</span>
+            <strong>OneSQ · Service Qualification</strong>
+            Java Developer · Module Lead
+          </summary>
+          <ul>
+            <li>Led OneSQ from requirements and system design through production delivery for the IMAGINE Consumer platform.</li>
+            <li>Migrated SOAP APIs to REST and replaced XML with JSON, improving performance by 35%. Optimizing multithreaded processing cut response times by 30%.</li>
+            <li>Used circuit breakers and monitoring to maintain 99.9% uptime. Geocoding helped validate service addresses and reduced customer escalations by 40%.</li>
+            <li>Reviewed code and guided the team on SOLID design principles.</li>
+          </ul>
+        </details>
+        <details name="assignment">
+          <summary>
+            <span>Dec 2021 – Dec 2022</span>
+            <strong>Payment Service Module</strong>
+            Java Developer
+          </summary>
+          <ul>
+            <li>Migrated payment applications from on-premises infrastructure to AWS, improving scalability and reliability by 35%.</li>
+            <li>Built Spring Boot prototypes to test new features against enterprise standards.</li>
+            <li>Automated transfers from EC2 to S3 with shell scripts and Managed File Transfer, reducing manual work.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section id="projects" inert aria-label="Projects">
+      <div class="project-switch" role="group" aria-label="Project type">
+        <button aria-controls="professional" aria-pressed="true">Professional</button>
+        <button aria-controls="personal" aria-pressed="false">Personal</button>
+      </div>
+      <div class="orbit" id="professional" role="group" aria-label="Professional projects">
+        <button data-detail="vodafone"><span class="tile telecom"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="3"/><path d="M16 11a11 11 0 0 0 0 16m16-16a11 11 0 0 1 0 16M11 6a18 18 0 0 0 0 26M37 6a18 18 0 0 1 0 26M24 22 17 43m7-21 7 21m-11-7h8"/></svg></span>My Vodafone Shop</button>
+        <button data-detail="onesq"><span class="tile qualification"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 20c0 11-16 24-16 24S8 31 8 20a16 16 0 1 1 32 0Z"/><path d="m17 20 5 5 9-10"/></svg></span>OneSQ</button>
+        <button data-detail="payments"><span class="tile payments"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="5"/><path d="M4 18h40M11 31h9m6 0h3"/></svg></span>Payment Service</button>
+      </div>
+      <div class="orbit" id="personal" role="group" aria-label="Personal projects" hidden>
+        <button data-detail="telemetry"><span class="tile race"><svg viewBox="0 0 48 48"><path d="M3 26h9l6-15 8 27 6-21 4 9h9"/></svg></span>F1 Telemetry</button>
+        <button data-detail="commerce"><span class="tile shop"><svg viewBox="0 0 48 48"><path d="m10 15-3 25h34l-3-25ZM17 20V12a7 7 0 0 1 14 0v8"/></svg></span>E-Commerce</button>
+        <button data-detail="springAI"><span class="tile ai"><svg viewBox="0 0 48 48"><path d="M21 6Q23 24 39 25Q23 27 21 44Q19 27 3 25Q19 24 21 6ZM37 3Q38 11 45 12Q38 13 37 21Q36 13 29 12Q36 11 37 3Z" fill="currentColor" stroke="none"/></svg></span>Spring AI &amp; RAG</button>
+      </div>
+    </section>
+    <section id="contact" inert aria-label="Contact">
+      <button class="left copy"><small>Contact</small><span></span></button>
+      <div class="right"><button class="copy"><span></span><em class="script">click to copy</em></button>
+        <div class="contact-links">
+          <a data-link="email">Send email <svg><use href="#out"/></svg></a>
+          <div class="profiles" role="group" aria-label="Social profiles">
+            <a data-link="instagram" aria-label="Instagram" title="Instagram"><span class="tile instagram"></span></a>
+            <a data-link="github" aria-label="GitHub" title="GitHub"><span class="tile github"></span></a>
+            <a data-link="linkedin" aria-label="LinkedIn" title="LinkedIn"><span class="tile linkedin">in</span></a>
+            <a data-link="discord" aria-label="Discord" title="Discord"><span class="tile discord"></span></a>
+          </div>
+        </div>
+      </div>
+      <a class="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2C11 21 3 13 3 5a2 2 0 0 1 2-2Z"/></svg><span></span></a>
+    </section>
+    <button class="back" data-go="home" inert><svg><use href="#close"/></svg>Close</button>
+    <dialog aria-labelledby="detail-title">
+      <form method="dialog"><button class="icon" aria-label="Close details"><svg><use href="#close"/></svg></button></form>
+      <small></small><h2 id="detail-title"></h2><div class="description"></div>
+      <a class="visit"><span></span><svg><use href="#out"/></svg></a>
+    </dialog>
+    <output role="status"></output>
+  </main>
+</body>
+</html>
