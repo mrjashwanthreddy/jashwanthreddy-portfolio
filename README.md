@@ -12,10 +12,10 @@ Open `index.html` directly or run `node serve.mjs` and visit [the local preview]
 
 ## Controls
 
-Hover over or tap the portrait to show navigation. Escape closes the current details or section. The sun or moon switches themes. Click the gramophone to play or pause the original synthesized loop. Drag it horizontally to turn it, down to play or up to stop.
+Hover over or tap the portrait to show navigation. Escape closes the current details or section. The scenery follows the visitor’s local clock. Sunrise starts at 5:30 am, daylight at 7 am, sunset at 5 pm and night at 7 pm. Sunrise and sunset use color treatments over the original artwork. Click the gramophone to play or pause the original synthesized loop. Drag it horizontally to turn it, down to play or up to stop.
 
 ## Static hosting
 
-Copy `index.html`, `style.css`, `views.css`, `links.js`, `app.js`, `music.js` and the entire `assets` directory to the site root. Use HTTPS for clipboard support.
+Copy `index.html`, `style.css`, `views.css`, `links.js`, `theme.js`, `app.js`, `music.js` and the entire `assets` directory to the site root. Use HTTPS for clipboard support.
 
 Fonts are bundled from Fontsource with their licenses. The GitHub, Instagram and Discord icons come from Simple Icons.

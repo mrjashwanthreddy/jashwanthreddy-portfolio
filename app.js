@@ -78,13 +78,6 @@ document.addEventListener("pointermove",event => {
   $(".figure").style.setProperty("--tilt", offset * 4 + "deg");
 });
 
-$(".sky").onclick = $(".theme").onclick = () => {
-  const day = body.classList.toggle("day");
-  for (const button of all(".sky,.theme"))
-    button.setAttribute("aria-label", day ? "Sunset, switch to night mode" : "Sunrise, switch to day mode");
-  $(".theme use").setAttribute("href", day ? "#moon" : "#sun");
-};
-
 for (const [selector,count] of [[".stars",90],[".reflections",36]]) {
   const container = $(selector);
   for (let i=0; i<count; i++) {

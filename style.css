@@ -13,7 +13,7 @@ body{
   --cycle:2.4s;
   transition:color var(--cycle) ease-in-out;
 }
-body.day{--ink:#10233e;--inverse:white;--tint:rgb(255 255 255 / .55);--shade:rgb(255 255 255 / .8)}
+.day body{--ink:#10233e;--inverse:white;--tint:rgb(255 255 255 / .55);--shade:rgb(255 255 255 / .8)}
 button,a{font:inherit;color:inherit;padding:0;border:none;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:3px solid #ffbe44;outline-offset:4px}
 main,.scenery,.morning,section{position:absolute;inset:0;overflow:hidden}
@@ -24,7 +24,7 @@ svg:not(h1 svg,.sky svg){stroke:currentColor;stroke-width:2;stroke-linecap:round
 img{display:block;width:100%;pointer-events:none}
 .script{font:700 clamp(21px,3.4dvh,36px)/1 Caveat,cursive;text-shadow:var(--shadow)}
 small{font:700 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-/* One reversible timeline keeps the sky, terrain and light in sync on rapid clicks. */
+/* Keep the sky, terrain and light in sync when the time changes. */
 @property --daylight{syntax:"<number>";inherits:true;initial-value:0}
 .scenery{
   --daylight:0;
@@ -35,19 +35,20 @@ small{font:700 11px Inter,sans-serif;letter-spacing:.18em;text-transform:upperca
 .day .scenery{--daylight:1}
 .morning{background:url(assets/hyderabad-day.webp) center/100% 100%;opacity:var(--dawn)}
 .stars{opacity:calc(1 - var(--dawn) * 1.6)}
-.twilight{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 62% 35% at 65% 69%,#fff3ab 0%,#ff994d99 36%,transparent 85%),
-             linear-gradient(#371c68aa,#e9608c88 43%,#ff965ca6 63%,#f5856533 78%,#3c1e5b55);
-  opacity:calc(4 * var(--dawn) * (1 - var(--dawn)));
+.twilight{position:absolute;inset:0}
+[data-phase=sunrise] .twilight{
+  background:linear-gradient(#ffe0ca55,#ffdaad77 37%,#ffbb83aa 58%,transparent 87%);
+}
+[data-phase=sunset] .twilight{
+  background:linear-gradient(#7a416844,#db567c88 38%,#ff914588 62%,transparent 83%);
 }
 .scenery:after{content:"";position:absolute;inset:0;pointer-events:none;background:transparent;transition:background var(--fade-in)}
 body:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(0 16 61 / .35)}
-body.day:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(244 251 255 / .33)}
+.day body:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(244 251 255 / .33)}
 body[data-view=experience] .scenery:after{
   background:linear-gradient(100deg, #00103d66 40%, #001032c9 90%);
 }
-body.day[data-view=experience] .scenery:after{
+.day body[data-view=experience] .scenery:after{
   background:linear-gradient(100deg, #f4fbff55 40%, #f4fbffcf 90%);
 }
 .stars i,.reflections i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px #74bdff;animation:shine 4s ease infinite alternate}
@@ -56,7 +57,7 @@ body.day[data-view=experience] .scenery:after{
 .reflections i{background:#fffadd;box-shadow:0 0 6px 1px #ffdc9b99;animation:glint 3s ease-in-out infinite}
 @keyframes shine{0%,25%{opacity:.12}100%{opacity:.97}}
 @keyframes glint{0%,35%,100%{opacity:0;scale:.35 1}65%{opacity:.88;scale:1 1}}
-.sky{position:absolute;top:10%;left:72%;translate:-50%;width:min(8dvh,6vw);aspect-ratio:1;--travel:57dvh}
+.sky{position:absolute;top:10%;left:72%;translate:-50%;width:min(8dvh,6vw);aspect-ratio:1;--travel:57dvh;pointer-events:none}
 .crescent,.sunlight{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   /* Accelerate toward the horizon and fade into the skyline. */
@@ -76,7 +77,12 @@ body.day[data-view=experience] .scenery:after{
   border-radius:50%;background:radial-gradient(white,#fff7c7);
   box-shadow:0 0 38px 10px #fff4c3;
 }
-.sky:hover>*{scale:1.1}
+[data-phase=sunrise] .sunlight,[data-phase=sunset] .sunlight{
+  translate:0 min(34dvh,36vw);opacity:1;
+  background:radial-gradient(#fff7cf,#ffce8e);box-shadow:0 0 46px 14px #ffbc7288;
+}
+[data-phase=sunset] .crescent{opacity:0}
+[data-phase=sunset] .stars{opacity:.15}
 
 /* Floating toolbar and gramophone */
 nav{

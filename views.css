@@ -247,11 +247,10 @@ output:empty{display:none}
   *,*::before,*::after{transition:none;animation:none!important}
   body{--fade-in:.17s;--fade-out:.1s}
   .figure,.orbit>*,.crescent,.sunlight,body,nav,h1 svg{transition:none}
-  .scenery{transition:--daylight 1.6s linear!important}
+  .scenery{transition:none}
   .reflections{display:none}
   .sky{--travel:18dvh}
   .crescent{--drift:3vw}
   .sunlight{--drift:-3vw}
-  .sky:hover>*{scale:1}
   .figure{transform:none}
 }

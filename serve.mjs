@@ -9,7 +9,7 @@ createServer(async (req,res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     const path = url.pathname === "/" ? "/index.html" : url.pathname;
-    if (!/^\/(index\.html|style\.css|views\.css|links\.js|music\.js|app\.js|assets\/(fonts\/)?[a-zA-Z0-9.-]+)$/.test(path)) throw Error();
+    if (!/^\/(index\.html|style\.css|views\.css|links\.js|theme\.js|music\.js|app\.js|assets\/(fonts\/)?[a-zA-Z0-9.-]+)$/.test(path)) throw Error();
     const file = await readFile(new URL("." + path, import.meta.url));
     res.writeHead(200, {"Content-Type":types[path.split(".").pop()] || "application/octet-stream"});
     res.end(file);
