@@ -3,159 +3,1426 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#06195b">
-  <meta name="description" content="Jashwanth Reddy Karumudi, a backend software engineer in Hyderabad. Explore my work with Java, Spring Boot, AWS and live racing telemetry.">
-  <title>Jashwanth Reddy · Backend Engineer</title>
+  <meta name="theme-color" content="#0b1748">
+  <meta name="description" content="Jashwanth Reddy Karumudi, a Java backend developer in Hyderabad. Explore my work with Java, Spring Boot, AWS and live racing telemetry.">
+  <title>Jashwanth Reddy · Java Backend Developer</title>
+  <script>
+    // Keep relative asset paths rooted at the site for trailing-slash links.
+    if (/^\/v[12]\/$/i.test(location.pathname)) {
+      history.replaceState(null, "", location.pathname.slice(0, -1) + location.search + location.hash);
+    }
+  </script>
   <link rel="icon" href="assets/portrait.webp">
-  <script src="theme.js"></script>
-  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="views.css">
-  <script defer src="links.js"></script>
-  <script defer src="app.js"></script>
 </head>
-<body data-view="home">
-  <svg width="0" height="0" aria-hidden="true" class="defs">
-    <defs>
-      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-      <symbol id="arrow" viewBox="0 0 150 76"><path d="M146 72Q108 3 9 15M26 3 7 15l19 9"/></symbol>
-      <symbol id="swoop" viewBox="0 0 150 76"><path d="M146 67Q60 75 8 10m3 22-3-22 21 5"/></symbol>
-    </defs>
-  </svg>
-  <main>
-    <div class="scenery" aria-hidden="true">
-      <div class="morning"></div>
-      <div class="twilight"></div>
-      <div class="stars"></div><div class="reflections"></div>
-      <div class="sky">
-        <svg class="crescent" viewBox="0 0 60 60" aria-hidden="true"><path fill="#fff9df" d="M9 12a24 24 0 1 1 20 43A25 25 0 0 0 9 12"/></svg>
-        <span class="sunlight" aria-hidden="true"></span>
-      </div>
-    </div>
-    <nav aria-label="Portfolio">
-      <button data-go="home" class="brand" aria-label="Jashwanth, home"><i></i><span>Jashwanth</span><b>JR</b></button>
-      <button data-go="about">About</button>
-      <button data-go="experience">Experience</button>
-      <button data-go="projects">Projects</button>
-      <button data-go="contact">Contact</button>
-    </nav>
-    <h1 aria-label="Jashwanth">
-      <svg viewBox="0 0 1100 280" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="glass" x2="0" y2="1">
-            <stop stop-color="white" stop-opacity=".67"/>
-            <stop offset=".48" stop-color="#c8daff" stop-opacity=".32"/>
-            <stop offset="1" stop-color="white" stop-opacity=".63"/>
-          </linearGradient>
-        </defs>
-        <text x="550" y="253" text-anchor="middle" textLength="1090" lengthAdjust="spacingAndGlyphs" fill="url(#glass)" stroke="#fff" stroke-opacity=".28" stroke-width="1.4">JASHWANTH</text>
-      </svg>
-    </h1>
-    <div class="hero">
-      <img class="figure" src="assets/portrait.webp" alt="Jashwanth Reddy Karumudi" draggable="false">
-      <button class="face" aria-expanded="false" aria-controls="shortcuts" aria-label="Show portfolio shortcuts"></button>
-      <span class="hint script"><span>hover me</span><svg viewBox="0 0 65 38"><path d="M60 3Q55 33 5 28m11-10L5 28l13 7"/></svg></span>
-      <div id="shortcuts" hidden>
-        <button class="script" data-go="about">About<svg><use href="#arrow"/></svg></button>
-        <button class="script" data-go="experience">Experience<svg><use href="#arrow"/></svg></button>
-        <button class="script" data-go="projects">Projects<svg><use href="#swoop"/></svg></button>
-        <button class="script" data-go="contact">Contact<svg><use href="#swoop"/></svg></button>
-      </div>
-    </div>
-    <section id="about" inert aria-label="About">
-      <h2 class="left"><small>About</small>Hey, <br>I'm <br>Jashwanth</h2>
-      <div class="right">
-        <h3>Jashwanth Reddy Karumudi</h3>
-        <p>I'm a backend engineer in Hyderabad with 4+ years at Tata Consultancy Services. I build Java and Spring Boot services for telecom and payments.</p>
-        <p>Outside work, I turn live F1 telemetry into race insights and experiment with Spring AI.</p>
-        <div class="actions"><a data-link="resume" download>Résumé ↓</a></div>
-      </div>
-    </section>
-    <section id="experience" inert aria-label="Experience">
-      <header class="left">
-        <small>Experience</small>
-        <h2>Tata Consultancy Services</h2>
-        <p>Hyderabad, India · Dec 2021 – Present</p>
+<body>
+  <!-- Shared work history -->
+  <template id="work-history">
+    <details name="assignment" open>
+      <summary>
+        <span>Aug 2025 – Present</span>
+        <strong>My Vodafone Shop</strong>
+        Java Developer
+      </summary>
+      <ul>
+        <li>Adapted Vodafone’s Deel microservices for TPG and iiNet, reusing the same Java 21 services across brands.</li>
+        <li>Integrated external systems through Fusion. I used Java records and MapStruct to map each brand’s data into a common format.</li>
+        <li>Automated configuration updates with AWS Systems Manager Parameter Store so services could stay online during changes.</li>
+      </ul>
+    </details>
+    <details name="assignment">
+      <summary>
+        <span>Jan 2023 – Present</span>
+        <strong>OneSQ · Service Qualification</strong>
+        Java Developer · Module Lead
+      </summary>
+      <ul>
+        <li>Led OneSQ from requirements and system design through production delivery for the IMAGINE Consumer platform.</li>
+        <li>Migrated SOAP APIs to REST and replaced XML with JSON, improving performance by 35%. Optimizing multithreaded processing cut response times by 30%.</li>
+        <li>Used circuit breakers and monitoring to maintain 99.9% uptime. Geocoding helped validate service addresses and reduced customer escalations by 40%.</li>
+        <li>Reviewed code and guided the team on SOLID design principles.</li>
+      </ul>
+    </details>
+    <details name="assignment">
+      <summary>
+        <span>Dec 2021 – Dec 2022</span>
+        <strong>Payment Service Module</strong>
+        Java Developer
+      </summary>
+      <ul>
+        <li>Migrated payment applications from on-premises infrastructure to AWS, improving scalability and reliability by 35%.</li>
+        <li>Built Spring Boot prototypes to test new features against enterprise standards.</li>
+        <li>Automated transfers from EC2 to S3 with shell scripts and Managed File Transfer, reducing manual work.</li>
+      </ul>
+    </details>
+  </template>
+
+  <!-- Primary portfolio: /, /v1 -->
+  <template id="primary">
+    <style>
+      @font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+      @font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-700-normal.woff2);font-weight:700;font-display:swap}
+      :root{
+        color-scheme:dark;
+        --page:#0b1748;--ink:#fffaf0;--accent:#ffe3aa;--water:#071332;
+        --scene:url(assets/hyderabad-night.webp);
+        --glass:rgb(14 24 70 / .44);
+      }
+      html.day{
+        color-scheme:light;
+        --page:#9bd9ff;--ink:#08254c;--accent:#103967;--water:#054759;
+        --scene:url(assets/hyderabad-day.webp);
+        --glass:rgb(249 253 255 / .4);
+      }
+      html[data-phase=sunrise]{--page:#ffdbb6}
+      html[data-phase=sunset]{--page:#593c70;--water:#301a3c}
+      *{box-sizing:border-box}
+      body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 Inter,sans-serif}
+      button,a{font:inherit;color:inherit;cursor:pointer}
+      button{padding:0;background:none;border:0}
+      button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+      svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+      main{
+        /* Keep fragment links from scrolling the entire scene. */
+        position:relative;isolation:isolate;overflow:clip;height:100dvh;min-height:540px;
+        --edge:clamp(24px,4.4vw,96px);
+        --top:max(3.7dvh,env(safe-area-inset-top),16px);
+        --content:calc(var(--top) + 82px);
+      }
+      .landscape{
+        position:absolute;inset:0;z-index:-2;
+        background:linear-gradient(transparent 70%,var(--water)),var(--scene) center / 100% 100%;
+      }
+      .day .landscape{background-image:linear-gradient(#d4efffad,transparent 48% 73%,var(--water)),var(--scene)}
+      .landscape:after{content:"";position:absolute;inset:0;pointer-events:none}
+      [data-phase=sunrise] .landscape:after{
+        background:linear-gradient(#ffe0ca55,#ffdaad77 37%,#ffbb83aa 58%,transparent 87%);
+      }
+      [data-phase=sunset] .landscape:after{
+        background:linear-gradient(#7a416844,#db567c88 38%,#ff914588 62%,transparent 83%);
+      }
+      header,footer,nav,.resume,.social,.social a{
+        display:flex;align-items:center;
+      }
+      header,footer{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between;font-size:14px}
+      header{top:var(--top);z-index:2;min-height:52px}
+      .location{line-height:1.4;font-weight:650;white-space:nowrap;text-shadow:0 1px 3px #001334,0 0 8px #001334}
+      .monogram{
+        display:grid;place-items:center;min-width:44px;min-height:44px;padding-right:.12em;
+        font:italic 700 38px/1 Georgia,serif;letter-spacing:-.12em;transition:transform .2s;
+      }
+      .monogram:hover{transform:translateY(-2px)}
+      time{display:block;font-size:12px;font-weight:500;opacity:.86;font-variant-numeric:tabular-nums}
+      nav{
+        position:absolute;left:50%;translate:-50%;padding:4px;
+        background:var(--glass);border:1px solid #ffffff52;backdrop-filter:blur(18px);
+        border-radius:40px;box-shadow:inset 0 1px #ffffff20,0 6px 24px #00184214;
+      }
+      nav button{
+        display:grid;place-items:center;position:relative;border-radius:28px;
+        min-height:42px;padding:0 clamp(13px,1.55vw,30px);
+      }
+      .highlight{
+        opacity:0;position:absolute;height:42px;pointer-events:none;
+        background:linear-gradient(165deg,#ffffff42,#ffffff20);border-radius:26px;
+        box-shadow:inset 0 1px 1px #ffffff65,inset 0 -1px 1px #ffffff21,0 2px 6px #07143712;
+        transition:opacity .16s;
+      }
+      /* The leading edge moves first, then the trailing edge catches up. */
+      .highlight[data-flow]{
+        --lead:cubic-bezier(.2,.75,.26,1);
+        --trail:cubic-bezier(.45,.02,.22,1.04);
+        transition:opacity .16s,left .42s var(--left),right .42s var(--right);
+      }
+      .highlight[data-flow=right]{--left:var(--trail);--right:var(--lead)}
+      .highlight[data-flow=left]{--left:var(--lead);--right:var(--trail)}
+      .day .highlight{background:linear-gradient(165deg,#ffffffde,#ffffff82)}
+      main a{text-decoration:none}
+      .resume{border:1px solid color-mix(in srgb,currentColor 60%,transparent);border-radius:30px;gap:9px;padding:10px 19px;transition:background .2s}
+      .resume:hover,.social a:hover{background:#fff3}
+      .sky{position:absolute;inset:0;pointer-events:none}
+      .sky:before,.sky:after{animation:twinkle 4s ease infinite alternate}
+      @keyframes twinkle{to{opacity:.22}}
+      .meteor{
+        position:absolute;top:18%;left:22%;height:1px;width:80px;background:linear-gradient(90deg,#fff,transparent);
+        rotate:-32deg;opacity:0;animation:shoot 29s 6s infinite;
+      }
+      @keyframes shoot{1%{opacity:.85}4%,100%{opacity:0;transform:translateX(-24vw)}}
+      .day .meteor,.birds{display:none}
+      .day .birds{
+        display:block;position:absolute;top:48%;width:clamp(40px,5vw,84px);height:auto;
+        opacity:.55;animation:flight 49s linear infinite;
+      }
+      @keyframes flight{from{translate:-10vw}to{translate:105vw -7vh}}
+      .water{position:absolute;inset:79% 0 0;overflow:hidden}
+      .water i{
+        position:absolute;width:165px;height:30px;translate:-50% -50%;border-radius:50%;border:1px solid #fff;
+        box-shadow:0 0 8px #fff8,inset 0 0 6px #fff8;pointer-events:none;
+      }
+      .water:before,.water:after{
+        content:"";position:absolute;top:20%;left:16%;width:18px;height:2px;border-radius:50%;
+        color:#fffacd94;box-shadow:0 0 4px,11vw 3vh 3px,17vw 1vh 2px,35vw 4vh 3px,53vw 2vh 2px,62vw 0 4px;
+        animation:glint 3s infinite ease-in-out alternate;
+      }
+      .water:after{translate:6vw 4vh;animation-delay:-3s}
+      @keyframes glint{from{opacity:.08}to{opacity:.9;transform:translateX(12px)}}
+      .orb{
+        position:absolute;left:81%;top:20%;width:clamp(40px,4.3vw,84px);aspect-ratio:1;
+        border-radius:50%;box-shadow:inset -11px -10px 1px #fff7d0;rotate:18deg;
+        filter:drop-shadow(0 0 14px #fff2b690);
+      }
+      .day .orb{background:#fffada;box-shadow:0 0 32px 12px #fffcab99}
+      [data-phase=sunset] .orb,[data-phase=sunrise] .orb{
+        top:43%;left:69%;background:#fff7cf;box-shadow:0 0 60px 27px #ffbc7288;
+      }
+      .sky:before,.sky:after{
+        content:"";position:absolute;top:14%;left:27%;height:2px;width:2px;color:white;border-radius:50%;
+        box-shadow:0 0,12vw 3vh,-12vw 7vh,46vw 20vh,12vw 31vh,65vw 4vh,23vw 34vh,50vw 32vh,
+          39vw -5vh,32vw 4vh,-6vw 23vh,2vw 25vh,35vw 29vh,30vw 35vh,60vw 18vh,-18vw 18vh;
+      }
+      .sky:after{translate:-7vw 4vh;opacity:.52}
+      .day .sky:before,.day .sky:after{display:none}
+      .intro{
+        position:absolute;inset:calc(var(--content) - 14px) 0 0;
+        display:flex;flex-direction:column;align-items:center;text-align:center;
+        pointer-events:none;
+      }
+      .intro :is(span,h1,p){flex:none;pointer-events:auto}
+      .intro span{margin-top:auto;display:inline-block;font:700 clamp(27px,2.65vw,53px)/1 Caveat,cursive;rotate:-6deg;color:var(--accent)}
+      h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.06em}
+      h1{font-size:min(8.2vw,13dvh);line-height:1.06;margin:.02em 0 .16em}
+      h1 i{font-weight:400}
+      .portrait{
+        width:100%;height:min(53dvh,43vw);min-height:0;margin-top:14px;
+        object-fit:contain;object-position:center bottom;
+        filter:drop-shadow(0 5px 10px #09112e38);
+      }
+      .intro p{margin:0 0 auto;font-size:clamp(15px,1.33vw,25px);letter-spacing:.015em}
+      footer{bottom:max(3dvh,env(safe-area-inset-bottom));color:white;pointer-events:none}
+      footer a{pointer-events:auto}
+      .social a{filter:drop-shadow(0 1px 3px #001334aa);width:44px;height:44px;justify-content:center;border-radius:50%}
+      .social img,.social svg{width:21px;height:21px}
+      .social span{background:#fff;color:var(--water);font:bold 16px/19px Arial;width:19px;text-align:center;border-radius:2px}
+      @media(max-width:900px){
+        main{--content:calc(var(--top) + 122px)}
+        header{min-height:44px}
+        nav{top:56px}
+      }
+      @media(max-aspect-ratio:1/1),(max-width:650px){
+        .landscape,.day .landscape{background:linear-gradient(var(--page) 52%,var(--water))}
+        .landscape:before{
+          content:"";position:absolute;bottom:0;width:100%;height:min(90vw,80%);
+          background:var(--scene) center / 100% 100%;
+          mask-image:linear-gradient(transparent,#000 46% 78%,transparent);
+        }
+        .water{top:auto;height:min(18vw,16%)}
+      }
+      @media(max-width:650px){
+        main{--edge:18px;min-height:560px;--top:max(14px,env(safe-area-inset-top))}
+        header{font-size:13px}
+        .monogram{font-size:34px}
+        .location{font-size:13px}
+        .resume{padding:9px 13px}
+        nav{width:min(96vw,450px);font-size:clamp(11px,3.15vw,14px)}
+        nav button{flex:1;padding:0 2vw}
+        .intro{top:var(--content)}
+        .portrait{height:min(43dvh,85vw)}
+        h1{font-size:min(16vw,10dvh);line-height:.96;margin:.1em 0 .33em}
+        h1 i{display:block}
+        .orb{left:86%;top:max(142px,19%);width:31px;box-shadow:inset -6px -5px 1px #fff7d0}
+        [data-phase=sunset] .orb,[data-phase=sunrise] .orb{top:58%;left:84%}
+        .day .birds{top:59%}
+        footer{bottom:max(10px,env(safe-area-inset-bottom))}
+      }
+      @media(max-width:350px){
+        .location{font-size:12px}
+        .social a{width:39px}
+      }
+      @media(min-width:651px) and (max-aspect-ratio:1/1){
+        .portrait{height:min(49dvh,68vw)}
+      }
+      @media(max-height:520px) and (orientation:landscape){
+        main{min-height:320px;--top:8px;--edge:16px;--content:68px}
+        header{min-height:52px}
+        nav{top:0;width:auto;font-size:13px}
+        nav button{padding:0 12px}
+        .resume{padding:8px 11px}
+        .intro{top:68px}
+        .portrait{height:46dvh;margin-top:8px}
+        h1{font-size:min(8vw,13dvh);margin:.02em 0 .16em}
+        h1 i{display:inline}
+        footer{bottom:max(3px,env(safe-area-inset-bottom))}
+      }
+      @media(max-height:520px) and (orientation:landscape) and (max-width:720px){
+        nav{left:48px;translate:0;font-size:12px}
+        nav button{padding:0 1.3vw}
+        .resume{margin-left:auto}
+      }
+      @media(max-height:520px) and (orientation:landscape) and (max-width:480px){
+        .resume{font-size:11px;padding:8px 6px}
+        nav{left:42px;width:calc(100% - 102px);font-size:10px}
+        nav button{padding:0 1vw}
+      }
+      @media(prefers-reduced-motion:reduce){
+        *,*:before,*:after{transition:none!important;animation:none!important}
+      }
+
+      section{
+        transition:opacity .48s .14s,transform .6s .12s cubic-bezier(.2,.7,.2,1);
+      }
+      section[inert]{
+        opacity:0;visibility:hidden;transform:translateY(15px);
+        transition:opacity .18s,visibility 0s .18s,transform .3s;
+      }
+      section:not(.intro){
+        position:absolute;inset:var(--content) var(--edge) max(86px,10dvh);
+        margin:auto;max-width:1100px;overflow:auto;overscroll-behavior:contain;
+        text-shadow:0 1px 3px #031341,0 0 4px #031341,0 0 12px #031341cc;
+        scrollbar-width:thin;line-height:1.65;overflow-wrap:anywhere;
+      }
+      .day section:not(.intro){text-shadow:0 1px 3px white,0 0 4px white,0 0 12px #fffe}
+      section button{text-shadow:inherit}
+      #about,#projects,#experience{
+        display:grid;grid-template-columns:.88fr 1.12fr;gap:6vw;align-items:center;
+      }
+      .title{padding:12px 4px}
+      #about h2{text-wrap:balance}
+      .bio p{margin:0;text-wrap:pretty}
+      .bio p+p{margin-top:1em}
+      .bio em{font-style:normal;font-weight:650}
+      small{display:block;font:700 clamp(26px,2.6vw,42px)/1 Caveat,cursive;color:var(--accent)}
+      h2{font-size:clamp(44px,5vw,84px);line-height:1.02;margin:14px 0 22px}
+      .entries a,.switch button{
+        display:inline-block;font-size:14px;font-weight:600;letter-spacing:.01em;
+        padding:9px 18px;border:1px solid currentColor;border-radius:32px;
+      }
+      section a:hover{color:var(--accent)}
+      .entries{
+        max-height:100%;overflow:auto;padding:8px 18px 8px 8px;scrollbar-width:thin;
+        font-size:15px;scroll-padding:8px;
+      }
+      .switch{display:flex;gap:6px}
+      .switch button{border-color:transparent}
+      .switch button:hover{background:#fff2}
+      .switch [aria-pressed=true]{border-color:currentColor}
+      details{border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+      details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+      details[open]{padding-bottom:18px}
+      summary{padding:16px 26px 16px 0;list-style:none;cursor:pointer;font-size:13px;position:relative}
+      summary::-webkit-details-marker{display:none}
+      summary:after{position:absolute;right:4px;top:16px;content:"+";font-size:24px;font-weight:300}
+      [open]>summary:after{content:"−"}
+      summary strong{display:block;font-size:clamp(18px,1.6vw,26px);font-weight:600;line-height:1.35;margin:2px 0}
+      summary:hover strong,summary span{color:var(--accent)}
+      ul{margin:0;padding-left:17px}
+      li+li{margin-top:10px}
+      details p{margin-top:2px}
+      details[open]>:not(summary){animation:reveal .35s ease-out}
+      @keyframes reveal{from{opacity:0;transform:translateY(7px)}}
+      #contact{text-align:center;display:flex;flex-direction:column;align-items:center;padding:10px 4px}
+      #contact small{margin-top:auto}
+      #contact h2{font-size:clamp(40px,7vw,104px);text-wrap:balance}
+      #contact h2 i{white-space:nowrap}
+      #contact p{max-width:52ch;margin:0 0 clamp(14px,3dvh,32px);text-wrap:pretty}
+      .contact-links{
+        display:flex;align-items:center;justify-content:center;
+        max-width:100%;gap:clamp(4px,1.5vw,20px);font-size:clamp(10px,3.4vw,24px);
+      }
+      [data-copy]{min-height:44px;white-space:nowrap}
+      [data-copy]:hover{text-decoration:underline;text-underline-offset:5px}
+      output{min-height:26px;font-size:14px;margin:12px 0 auto}
+      @media(max-height:620px){
+        #contact{padding-block:2px}
+        #contact h2{margin:5px 0 8px}
+        #contact p{line-height:1.45;font-size:14px;margin-bottom:6px}
+        #contact output{margin-top:0;min-height:20px}
+      }
+      @media(max-width:760px){
+        section:not(.intro){bottom:72px;padding:6px;font-size:15px}
+        #about,#experience,#projects{display:block}
+        .title{padding:4px}
+        small{font-size:25px}
+        h2{font-size:clamp(34px,8vw,46px);margin:6px 0 12px}
+        .entries{max-height:none;overflow:visible;padding:12px 4px}
+        .switch button{padding:7px 14px}
+        summary{padding-block:12px}
+      }
+      @media(max-height:520px) and (orientation:landscape){
+        section:not(.intro){bottom:54px}
+        #about,#projects,#experience{display:grid;gap:3vw;grid-template-columns:35% 1fr}
+        .entries{max-height:100%;overflow:auto}
+        h2{font-size:30px}
+        #contact h2{font-size:40px}
+        .switch{flex-wrap:wrap}
+        .switch button{font-size:12px;padding:5px 9px}
+        .title{align-self:start}
+      }
+    </style>
+    <main data-view="home">
+      <header>
+        <button class="monogram" data-go="home" aria-label="JR, home" title="Home" aria-current="page">JR</button>
+        <nav aria-label="Portfolio">
+          <span class="highlight" aria-hidden="true"></span>
+          <button data-go="about">About</button>
+          <button data-go="experience">Experience</button>
+          <button data-go="projects">Projects</button>
+          <button data-go="contact">Contact</button>
+        </nav>
+        <a data-link="resume" class="resume" download>Resume</a>
       </header>
-      <div class="right timeline">
-        <details name="assignment" open>
-          <summary>
-            <span>Aug 2025 – Present</span>
-            <strong>My Vodafone Shop</strong>
-            Java Developer
-          </summary>
-          <ul>
-            <li>Adapted Vodafone’s Deel microservices for TPG and iiNet, reusing the same Java 21 services across brands.</li>
-            <li>Integrated external systems through Fusion. I used Java records and MapStruct to map each brand’s data into a common format.</li>
-            <li>Automated configuration updates with AWS Systems Manager Parameter Store so services could stay online during changes.</li>
-          </ul>
-        </details>
-        <details name="assignment">
-          <summary>
-            <span>Jan 2023 – Present</span>
-            <strong>OneSQ · Service Qualification</strong>
-            Java Developer · Module Lead
-          </summary>
-          <ul>
-            <li>Led OneSQ from requirements and system design through production delivery for the IMAGINE Consumer platform.</li>
-            <li>Migrated SOAP APIs to REST and replaced XML with JSON, improving performance by 35%. Optimizing multithreaded processing cut response times by 30%.</li>
-            <li>Used circuit breakers and monitoring to maintain 99.9% uptime. Geocoding helped validate service addresses and reduced customer escalations by 40%.</li>
-            <li>Reviewed code and guided the team on SOLID design principles.</li>
-          </ul>
-        </details>
-        <details name="assignment">
-          <summary>
-            <span>Dec 2021 – Dec 2022</span>
-            <strong>Payment Service Module</strong>
-            Java Developer
-          </summary>
-          <ul>
-            <li>Migrated payment applications from on-premises infrastructure to AWS, improving scalability and reliability by 35%.</li>
-            <li>Built Spring Boot prototypes to test new features against enterprise standards.</li>
-            <li>Automated transfers from EC2 to S3 with shell scripts and Managed File Transfer, reducing manual work.</li>
-          </ul>
-        </details>
+      <div class="landscape" aria-hidden="true">
+        <div class="sky">
+          <div class="orb"></div>
+          <div class="meteor"></div>
+          <svg class="birds" viewBox="0 0 100 44">
+            <path d="M2 18q8-2 12 4 4-8 13-9m8-4q7-1 10 3 3-6 10-7M52 31q10-2 15 5 4-9 14-10"/>
+          </svg>
+        </div>
+        <div class="water"></div>
       </div>
-    </section>
-    <section id="projects" inert aria-label="Projects">
-      <div class="project-switch" role="group" aria-label="Project type">
-        <button aria-controls="professional" aria-pressed="true">Professional</button>
-        <button aria-controls="personal" aria-pressed="false">Personal</button>
-      </div>
-      <div class="orbit" id="professional" role="group" aria-label="Professional projects">
-        <button data-detail="vodafone"><span class="tile telecom"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="3"/><path d="M16 11a11 11 0 0 0 0 16m16-16a11 11 0 0 1 0 16M11 6a18 18 0 0 0 0 26M37 6a18 18 0 0 1 0 26M24 22 17 43m7-21 7 21m-11-7h8"/></svg></span>My Vodafone Shop</button>
-        <button data-detail="onesq"><span class="tile qualification"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 20c0 11-16 24-16 24S8 31 8 20a16 16 0 1 1 32 0Z"/><path d="m17 20 5 5 9-10"/></svg></span>OneSQ</button>
-        <button data-detail="payments"><span class="tile payments"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="5"/><path d="M4 18h40M11 31h9m6 0h3"/></svg></span>Payment Service</button>
-      </div>
-      <div class="orbit" id="personal" role="group" aria-label="Personal projects" hidden>
-        <button data-detail="telemetry"><span class="tile race"><svg viewBox="0 0 48 48"><path d="M3 26h9l6-15 8 27 6-21 4 9h9"/></svg></span>F1 Telemetry</button>
-        <button data-detail="commerce"><span class="tile shop"><svg viewBox="0 0 48 48"><path d="m10 15-3 25h34l-3-25ZM17 20V12a7 7 0 0 1 14 0v8"/></svg></span>E-Commerce</button>
-        <button data-detail="springAI"><span class="tile ai"><svg viewBox="0 0 48 48"><path d="M21 6Q23 24 39 25Q23 27 21 44Q19 27 3 25Q19 24 21 6ZM37 3Q38 11 45 12Q38 13 37 21Q36 13 29 12Q36 11 37 3Z" fill="currentColor" stroke="none"/></svg></span>Spring AI &amp; RAG</button>
-      </div>
-    </section>
-    <section id="contact" inert aria-label="Contact">
-      <button class="left copy"><small>Contact</small><span></span></button>
-      <div class="right"><button class="copy"><span></span><em class="script">click to copy</em></button>
-        <div class="contact-links">
-          <a data-link="email">Send email <svg><use href="#out"/></svg></a>
-          <div class="profiles" role="group" aria-label="Social profiles">
-            <a data-link="instagram" aria-label="Instagram" title="Instagram"><span class="tile instagram"></span></a>
-            <a data-link="github" aria-label="GitHub" title="GitHub"><span class="tile github"></span></a>
-            <a data-link="linkedin" aria-label="LinkedIn" title="LinkedIn"><span class="tile linkedin">in</span></a>
-            <a data-link="discord" aria-label="Discord" title="Discord"><span class="tile discord"></span></a>
+      <section id="home" class="intro" aria-labelledby="name">
+        <span>Hey, I’m</span>
+        <h1 id="name">Jashwanth <i>Reddy</i></h1>
+        <p>Java Backend Developer</p>
+        <img class="portrait" src="assets/portrait.webp" alt="Jashwanth Reddy Karumudi">
+      </section>
+
+      <section inert id="about" aria-labelledby="about-title">
+        <div class="title">
+          <small>About Me</small>
+          <h2 id="about-title">Jashwanth Reddy <i>Karumudi</i></h2>
+        </div>
+        <div class="entries bio">
+          <p>I’m a <strong>Java backend developer</strong> in Hyderabad with over four years in payments and telecom. I’ve moved payment systems to AWS and built services that help people find internet plans available at their address.</p>
+          <p>When I design an API, I ask, <em>“What happens if another service stops responding?”</em> In Spring Boot, I use circuit breakers to contain failures and set up monitoring to catch problems early.</p>
+          <p>As a module lead, I’ve guided a team from defining what customers need to launching the service. I help teammates weigh design choices and review code with the next developer in mind.</p>
+          <p>Outside work, I built a dashboard for the F1 game. It captures 60 updates a second, even when the database is busy. I’m also exploring how Spring AI can answer questions using both documents and live data.</p>
+        </div>
+      </section>
+      <section inert id="experience" aria-labelledby="experience-title">
+        <div class="title">
+          <small>Experience</small>
+          <h2 id="experience-title">Tata Consultancy Services</h2>
+          <p>Hyderabad, India · Dec 2021 – Present</p>
+        </div>
+        <div class="entries" data-timeline></div>
+      </section>
+      <section inert id="projects" aria-labelledby="projects-title">
+        <div class="title">
+          <small>Selected work</small>
+          <h2 id="projects-title">Projects</h2>
+          <div class="switch" role="group" aria-label="Project type">
+            <button aria-controls="professional" aria-pressed="true">Professional</button>
+            <button aria-controls="personal" aria-pressed="false">Personal</button>
           </div>
         </div>
+        <div class="entries">
+          <div id="professional"></div>
+          <div id="personal" hidden></div>
+        </div>
+      </section>
+      <section inert id="contact" aria-labelledby="contact-title">
+        <small>Contact</small>
+        <h2 id="contact-title">Bring me the <i>hard part.</i></h2>
+        <p>What would you want me to solve in my first 90 days? I’ll walk you through where I’d start and how I’d measure success.</p>
+        <div class="contact-links">
+          <button data-copy="email" title="Copy email address"></button>
+          <span aria-hidden="true">|</span>
+          <button data-copy="phone" title="Copy phone number"></button>
+        </div>
+        <output role="status"></output>
+      </section>
+      <footer>
+        <div class="location">Hyderabad, India<time></time></div>
+        <div class="social">
+          <a data-link="github" aria-label="GitHub"><img src="assets/github.svg" alt=""></a>
+          <a data-link="linkedin" aria-label="LinkedIn"><span>in</span></a>
+          <a data-link="instagram" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
+          <a data-link="discord" aria-label="Discord"><img src="assets/discord.svg" alt=""></a>
+        </div>
+      </footer>
+    </main>
+  </template>
+
+  <!-- Secondary portfolio: /v2 -->
+  <template id="secondary">
+    <style>
+      @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+      @font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
+      @font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-700-normal.woff2);font-weight:700}
+      *{box-sizing:border-box}
+      [hidden]{display:none!important}
+      body{
+        margin:0;background:#041357;color:var(--ink);font:500 16px Inter,sans-serif;
+        --ink:#fff;--inverse:#14223b;--tint:rgb(110 153 230 / .19);--shade:rgb(1 17 62 / .64);
+        --size:min(60dvh,43vw);
+        --fade-in:.21s;
+        --fade-out:.12s;
+        --shadow:0 2px 9px var(--shade);
+        --cycle:2.4s;
+        transition:color var(--cycle) ease-in-out;
+      }
+      .day body{--ink:#10233e;--inverse:white;--tint:rgb(255 255 255 / .55);--shade:rgb(255 255 255 / .8)}
+      button,a{font:inherit;color:inherit;padding:0;border:none;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+      button:focus-visible,a:focus-visible{outline:3px solid #ffbe44;outline-offset:4px}
+      main,.scenery,.morning,section{position:absolute;inset:0;overflow:hidden}
+      main{height:100dvh;isolation:isolate;user-select:none}
+      svg{display:block;width:1em;height:1em;flex-shrink:0}
+      svg:not(h1 svg,.sky svg){stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .defs{position:absolute;width:0;height:0}
+      img{display:block;width:100%;pointer-events:none}
+      .script{font:700 clamp(21px,3.4dvh,36px)/1 Caveat,cursive;text-shadow:var(--shadow)}
+      small{font:700 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+      /* Keep the sky, terrain and light in sync when the time changes. */
+      @property --daylight{syntax:"<number>";inherits:true;initial-value:0}
+      .scenery{
+        --daylight:0;
+        --dawn:clamp(0,(var(--daylight) - .14) / .72,1);
+        background:url(assets/hyderabad-night.webp) center/100% 100%;z-index:-2;
+        transition:--daylight var(--cycle) linear;
+      }
+      .day .scenery{--daylight:1}
+      .morning{background:url(assets/hyderabad-day.webp) center/100% 100%;opacity:var(--dawn)}
+      .stars{opacity:calc(1 - var(--dawn) * 1.6)}
+      .twilight{position:absolute;inset:0}
+      [data-phase=sunrise] .twilight{
+        background:linear-gradient(#ffe0ca55,#ffdaad77 37%,#ffbb83aa 58%,transparent 87%);
+      }
+      [data-phase=sunset] .twilight{
+        background:linear-gradient(#7a416844,#db567c88 38%,#ff914588 62%,transparent 83%);
+      }
+      .scenery:after{content:"";position:absolute;inset:0;pointer-events:none;background:transparent;transition:background var(--fade-in)}
+      body:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(0 16 61 / .35)}
+      .day body:is([data-view=about],[data-view=contact],[data-view=experience]) .scenery:after{background:rgb(244 251 255 / .33)}
+      body[data-view=experience] .scenery:after{
+        background:linear-gradient(100deg, #00103d66 40%, #001032c9 90%);
+      }
+      .day body[data-view=experience] .scenery:after{
+        background:linear-gradient(100deg, #f4fbff55 40%, #f4fbffcf 90%);
+      }
+      .stars i,.reflections i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px #74bdff;animation:shine 4s ease infinite alternate}
+      .stars .bright:before,.stars .bright:after{content:"";position:absolute;inset:-6px 1px;background:linear-gradient(transparent,white,transparent)}
+      .stars .bright:after{rotate:90deg}
+      .reflections i{background:#fffadd;box-shadow:0 0 6px 1px #ffdc9b99;animation:glint 3s ease-in-out infinite}
+      @keyframes shine{0%,25%{opacity:.12}100%{opacity:.97}}
+      @keyframes glint{0%,35%,100%{opacity:0;scale:.35 1}65%{opacity:.88;scale:1 1}}
+      .sky{position:absolute;top:10%;left:72%;translate:-50%;width:min(8dvh,6vw);aspect-ratio:1;--travel:57dvh;pointer-events:none}
+      .crescent,.sunlight{
+        position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+        /* Accelerate toward the horizon and fade into the skyline. */
+        --drop:calc(var(--progress) * var(--progress) * (2 - var(--progress)));
+        translate:calc(var(--drift) * var(--progress)) calc(var(--travel) * var(--drop));
+        opacity:clamp(0,(1 - var(--progress)) * 7,1);
+        transition:scale .3s;
+      }
+      .crescent{
+        --progress:clamp(0,var(--daylight) / .52,1);
+        --drift:12vw;
+        filter:drop-shadow(0 0 11px #ffedb8);
+      }
+      .sunlight{
+        --progress:clamp(0,(1 - var(--daylight)) / .52,1);
+        --drift:-7vw;
+        border-radius:50%;background:radial-gradient(white,#fff7c7);
+        box-shadow:0 0 38px 10px #fff4c3;
+      }
+      [data-phase=sunrise] .sunlight,[data-phase=sunset] .sunlight{
+        translate:0 min(34dvh,36vw);opacity:1;
+        background:radial-gradient(#fff7cf,#ffce8e);box-shadow:0 0 46px 14px #ffbc7288;
+      }
+      [data-phase=sunset] .crescent{opacity:0}
+      [data-phase=sunset] .stars{opacity:.15}
+
+      /* Floating toolbar and gramophone */
+      nav{
+        position:absolute;top:max(4dvh,env(safe-area-inset-top));left:50%;translate:-50%;z-index:6;
+        display:flex;gap:3px;align-items:center;border:1px solid #fff2;border-radius:40px;
+        padding:5px;background:var(--tint);box-shadow:0 4px 18px #001c5426;backdrop-filter:blur(18px);
+        transition:background var(--cycle) ease-in-out;
+      }
+      nav button,.icon,.actions>*,.back,.visit,#contact [data-link=email]{
+        display:inline-flex;gap:7px;align-items:center;justify-content:center;
+        white-space:nowrap;border-radius:30px;font-size:13px;font-weight:600;
+        height:34px;padding:0 15px;transition:background .24s,color .24s,scale .24s;
+      }
+      nav button{opacity:.86}
+      nav button:hover,nav button:focus-visible,.icon{background:#ffffff21;opacity:1}
+      nav button[aria-current]:not(.brand),.back,.actions>*,.visit{background:var(--ink);color:var(--inverse);opacity:1}
+      .brand{font-weight:750;opacity:1}
+      .brand b{display:none}
+      .brand i{width:7px;height:7px;border-radius:50%;background:currentColor}
+      .icon{width:34px;padding:0;font-size:17px}
+      .day .icon{background:#12243d1c}
+      .player{position:absolute;right:2%;top:3%;width:clamp(100px,18dvh,174px);z-index:3;touch-action:none;cursor:grab}
+      .player:active{cursor:grabbing}
+      .player img{width:93%;margin:auto;filter:drop-shadow(0 6px 7px #0007);transform-origin:50% 85%;transition:transform .2s;transform:perspective(500px) rotateY(var(--angle,0deg)) rotate(var(--lean,0deg))}
+      .player[aria-checked=true] img{animation:bop 1.6s ease-in-out infinite alternate}
+      @keyframes bop{from{rotate:-3deg}to{rotate:4deg}}
+      .player .script{display:block;rotate:-4deg;font-size:clamp(14px,2.3dvh,21px);margin-top:7px;opacity:.9}
+
+      /* Name and portrait */
+      h1{position:absolute;width:85%;height:40%;left:7.5%;top:27%;margin:0;pointer-events:none;z-index:-1;transition:opacity var(--fade-in)}
+      h1 svg{width:100%;height:100%;overflow:visible;font:400 271px Anton,sans-serif;filter:drop-shadow(0 7px 0 #cce6ff1a);transition:filter var(--cycle) ease-in-out}
+      .day h1 svg{filter:brightness(1.25) drop-shadow(0 6px 0 #e0f5ff4f)}
+      body:is([data-view=about],[data-view=contact],[data-view=experience]) h1{opacity:0}
+      .hero{position:absolute;bottom:-2px;left:50%;translate:-50%;width:var(--size);height:var(--size);pointer-events:none}
+      .figure{position:absolute;inset:0;height:100%}
+      .figure{transform-origin:50% 100%;transform:translateX(var(--x,0)) rotate(var(--tilt,0deg));transition:transform .45s ease-out;filter:drop-shadow(0 0 1px #000) drop-shadow(2px 5px 9px #09112e40)}
+      .face{position:absolute;inset:0 25% 33%;border-radius:50%;pointer-events:auto;z-index:1}
+      body:not([data-view=home]) .face{display:none}
+      .hint{position:absolute;left:68%;top:-6%;rotate:-7deg;white-space:nowrap;transition:opacity .2s}
+      .hint svg{position:absolute;top:75%;right:65%;width:2.3em;height:1.5em}
+      .hint svg,#shortcuts svg{filter:drop-shadow(0 1px 3px #03266344)}
+      .face[aria-expanded=true]~.hint,body:not([data-view=home]) .hint{opacity:0}
+      #shortcuts{position:absolute;inset:-24% -28% 29%;pointer-events:auto}
+      #shortcuts button{position:absolute;font-size:clamp(24px,4dvh,40px);padding:10px;animation:enter .35s both;transition:scale .2s}
+      #shortcuts button:hover,.actions>*:hover,.back:hover,.visit:hover{scale:1.07}
+      #shortcuts svg{position:absolute;width:calc(var(--size)*.3);height:calc(var(--size)*.16);left:50%;top:95%;stroke-width:3;stroke-dasharray:220;animation:draw .5s ease both}
+      @keyframes draw{from{stroke-dashoffset:220}}
+      #shortcuts [data-go=about]{right:74%}
+      #shortcuts [data-go=experience]{left:73%}
+      #shortcuts [data-go=projects]{right:80%;top:25%}
+      #shortcuts [data-go=contact]{left:80%;top:25%}
+      #shortcuts [data-go=experience] svg,#shortcuts [data-go=contact] svg{left:auto;right:50%;scale:-1 1}
+      #shortcuts [data-go=projects] svg,#shortcuts [data-go=contact] svg{top:78%}
+      @keyframes enter{from{opacity:0;translate:0 12px}}
+
+      /* Inactive sections stop accepting input immediately and disappear after the fade. */
+      section{pointer-events:none;text-shadow:var(--shadow)}
+      section,.back{
+        transition:opacity var(--fade-in) ease-out 35ms,visibility 0s,scale .2s;
+      }
+      section[inert],.back[inert]{
+        opacity:0;visibility:hidden;
+        transition:opacity var(--fade-out) ease-in,visibility 0s var(--fade-out);
+      }
+      section :is(button,a){pointer-events:auto}
+      .left,.right{position:absolute;top:50%;translate:0 -50%;width:29%}
+      .left{right:68%;text-align:right}
+      .right{left:68%}
+      #about h2,.copy{font:400 min(12dvh,6.9vw)/1.1 Anton,sans-serif;margin:0;letter-spacing:-.01em}
+      #about h2{text-transform:uppercase;font-size:min(12dvh,6.65vw)}
+      #about h2 small,.copy small{display:block;margin-bottom:14px;opacity:.8}
+      #about h3{font-size:clamp(18px,1.7vw,26px);margin:0}
+      #about .right{font-size:clamp(14px,1.16vw,19px);line-height:1.58;max-width:470px;text-wrap:pretty}
+      .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+      .actions a{color:inherit;border:1px solid;background:var(--tint);backdrop-filter:blur(10px)}
+      #experience h2{font:400 min(10dvh,5.1vw)/1.13 Anton,sans-serif;text-transform:uppercase;margin:12px 0}
+      #experience header p{font-size:clamp(13px,1.15vw,18px);margin:0}
+      .timeline{
+        top:57%;left:66.5%;width:31%;max-width:530px;max-height:69dvh;overflow:auto;
+        pointer-events:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 45%,transparent) transparent;
+        padding:0 10px 0 7px;user-select:text;
+      }
+      .timeline details{border-left:1px solid color-mix(in srgb,currentColor 45%,transparent);padding:0 0 0 20px}
+      .timeline summary{
+        position:relative;list-style:none;cursor:pointer;padding:12px 22px 12px 0;
+        font-size:clamp(13px,1.05vw,17px);line-height:1.45;
+      }
+      .timeline summary::-webkit-details-marker{display:none}
+      .timeline summary::before{
+        content:"";position:absolute;left:-26px;top:15px;width:9px;height:9px;
+        border:1px solid currentColor;border-radius:50%;background:var(--inverse);
+      }
+      .timeline details[open] summary::before{background:currentColor;box-shadow:0 0 10px currentColor}
+      .timeline summary::after{content:"+";position:absolute;right:3px;top:50%;translate:0 -50%;font-size:22px;font-weight:400}
+      .timeline details[open] summary::after{content:"−"}
+      .timeline summary span{display:block;font-size:.88em;letter-spacing:.04em;opacity:.9}
+      .timeline summary strong{display:block;font-size:1.3em;line-height:1.25;margin:4px 0}
+      .timeline summary:hover strong{text-decoration:underline;text-underline-offset:4px}
+      .timeline ul{
+        margin:0 0 0 -2px;padding:0 2px 6px 17px;font-size:clamp(13px,1vw,16px);line-height:1.5;
+      }
+      .timeline li+li{margin-top:7px}
+      .back{position:absolute;left:50%;bottom:max(4%,env(safe-area-inset-bottom));translate:-50%;z-index:4;box-shadow:0 2px 12px #0004}
+      .back svg{font-size:16px}
+      .copy{font-size:4.05vw;text-shadow:inherit}
+      #contact .right{display:flex;flex-direction:column;align-items:start}
+      #contact .copy{position:relative}
+      #contact em{position:absolute;top:110%;left:0;font-style:normal;white-space:nowrap}
+      #contact .left{position:absolute;margin-top:-13px}
+      .contact-links{position:absolute;top:calc(100% + 54px);display:grid;justify-items:start;gap:12px}
+      #contact [data-link=email]{border:1px solid;backdrop-filter:blur(18px)}
+      .profiles{display:flex;gap:4px;margin-left:-4px}
+      .profiles a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;transition:scale .2s}
+      .profiles a:is(:hover,:focus-visible){scale:1.12}
+      .profiles .tile{width:32px;box-shadow:inset 0 1px 2px #fff4,0 2px 8px #00133e44}
+      #contact .phone{
+        position:absolute;right:68%;top:calc(50% + 2.25vw + 5px);
+        display:inline-flex;align-items:center;gap:9px;min-height:44px;
+        font-size:clamp(16px,1.45vw,24px);font-weight:600;letter-spacing:.03em;
+        white-space:nowrap;user-select:text;
+      }
+      .phone:hover span,.phone:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+      .project-switch{
+        position:absolute;top:calc(4dvh + 58px);left:50%;translate:-50%;
+        display:flex;gap:3px;padding:4px;border-radius:30px;
+        background:var(--tint);backdrop-filter:blur(16px);border:1px solid #ffffff30;
+        box-shadow:0 4px 14px #001c5421;
+      }
+      .project-switch button{
+        min-width:105px;padding:0 15px;height:32px;border-radius:24px;
+        font-size:13px;font-weight:650;transition:background .2s,color .2s;
+      }
+      .project-switch button:hover{background:#fff2}
+      .project-switch button[aria-pressed=true]{color:var(--inverse);background:var(--ink)}
+      #projects .orbit>:first-child{top:31%}
+      #projects .orbit>:nth-child(n+2){top:52%}
+      .telecom{--tile:linear-gradient(145deg,#ff5252,#cb1034)}
+      .qualification{--tile:linear-gradient(145deg,#328bff,#303ed4)}
+      .payments{--tile:linear-gradient(145deg,#12b698,#007976)}
+      #professional .tile{background-size:cover}
+      .orbit>*{
+        position:absolute;display:flex;align-items:center;flex-direction:column;gap:9px;
+        text-shadow:0 1px 6px #001741;font-size:clamp(13px,1.1vw,18px);font-weight:700;
+        translate:-50% -50%;color:white;transition:scale .2s;
+      }
+      .day .orbit>*{color:var(--ink);text-shadow:0 1px 8px white}
+      .orbit>:hover,.orbit>:focus-visible{scale:1.1}
+      .orbit>:nth-child(1){left:50%;top:24%}
+      .orbit>:nth-child(2){left:24%;top:56%}
+      .orbit>:nth-child(3){left:76%;top:56%}
+      .tile{
+        width:clamp(50px,min(11dvh,8vw),102px);aspect-ratio:1;border-radius:27%;display:grid;place-items:center;
+        box-shadow:inset 0 1px 3px #ffffff52,0 9px 18px #0003; color:white;text-shadow:none;
+        background:var(--tile) center/60% auto no-repeat;
+      }
+      .tile svg{width:60%;height:60%;stroke-width:3.2}
+      .race{--tile:#ef3842}
+      .shop{--tile:#643fea}
+      .ai{--tile:#05977c}
+      .github{--tile:#161a25 url(assets/github.svg)}
+      .instagram{--tile:#dc3681 url(assets/instagram.svg)}
+      .discord{--tile:#5865f2 url(assets/discord.svg)}
+      .linkedin{--tile:#0a66c2;font:900 21px Arial,sans-serif;letter-spacing:-.05em}
+      dialog{padding:clamp(24px,4vw,46px);border:1px solid #fff4;border-radius:30px;background:#06143aed;backdrop-filter:blur(24px);color:var(--ink);width:min(92vw,510px);max-height:88dvh;user-select:text}
+      .day dialog{background:#f2fbffed}
+      dialog[open]{animation:enter .3s both}
+      dialog::backdrop{background:#01143470;backdrop-filter:blur(6px)}
+      dialog .icon{position:absolute;top:14px;right:14px}
+      dialog h2{font:400 clamp(32px,5vw,54px)/1.12 Anton;margin:14px 0}
+      dialog p{line-height:1.55;font-size:15px;font-weight:450}
+      dialog small{display:block;padding-right:26px;opacity:.72}
+      dialog strong{display:block;margin-bottom:2px}
+      .visit{margin-top:9px;height:40px}
+      output{position:absolute;left:50%;bottom:13%;translate:-50%;background:#051436e6;color:white;border-radius:24px;padding:12px 18px;font-size:14px;text-align:center;pointer-events:none;width:max-content;max-width:92%;user-select:text}
+      output:empty{display:none}
+      @media(max-aspect-ratio: 5/4){
+        /* On narrow screens, keep the bridge pylon just left of the portrait. */
+        .scenery,.morning{background-size:cover;background-position:min(0px,calc(15vw - 19.3dvh)) center}
+        .sky{top:14%;left:75%}
+        .player{width:12vw}
+        .player .script{font-size:1.7vw}
+        h1{height:31%;top:28%;width:93%;left:3.5%}
+        body{--size:min(60dvh,48.5vw)}
+        .script{font-size:2.8vw}
+        #shortcuts button{font-size:3.5vw}
+        #shortcuts [data-go=projects]{right:76%}
+        #shortcuts [data-go=contact]{left:76%}
+        #about .right{font-size:14px}
+        #about .right p{margin:9px 0}
+        #about .actions>*{padding:0 10px}
+      }
+      @media(max-width:760px) and (orientation:landscape), (max-height:560px) and (orientation:landscape){
+        nav{top:2%;padding:3px;gap:0}
+        nav button{font-size:11px;height:29px;padding:0 8px}
+        .icon{width:29px;height:29px;font-size:15px}
+        .player{width:14dvh}
+        .player .script{display:none}
+        .project-switch{top:calc(2dvh + 42px);padding:2px}
+        .project-switch button{min-width:88px;font-size:11px;height:26px}
+        #projects .orbit>:first-child{top:max(32%,108px)}
+        body{--size:min(56.5dvh,43vw)}
+        .hint{font-size:17px}
+        #shortcuts button{font-size:19px}
+        .orbit>:first-child{top:26%}
+        .tile{width:11dvh}
+        .orbit>*{font-size:11px;gap:4px}
+        #about .right{max-height:70dvh;overflow:auto;pointer-events:auto;font-size:12px;line-height:1.4;top:55%}
+        #about h3{font-size:14px}
+        #about .actions{margin:4px 0;gap:5px}
+        #about .actions>*{font-size:11px;padding:0 8px;height:28px}
+        .back{bottom:3%;height:30px}
+        .contact-links{gap:4px;top:calc(100% + 36px)}
+        .timeline{top:55%;max-height:74dvh;width:33%;left:65%}
+        .timeline summary{padding-block:9px}
+        .profiles a{width:34px}
+        .profiles .tile{width:28px}
+      }
+      @media(max-aspect-ratio: 4/5), (max-width:760px) and (orientation:portrait){
+        body{--size:min(83.5vw,47dvh)}
+        main{min-height:100dvh}
+        nav{top:max(18px,env(safe-area-inset-top));gap:0;padding:4px;width:min(96%,480px);justify-content:space-between}
+        nav button{padding:0 1.4vw;font-size:clamp(10px,3.05vw,14px);height:32px}
+        nav .icon{font-size:16px;width:30px;height:30px}
+        .brand span{display:none}
+        .brand b{display:inline}
+        .brand i{height:5px;width:5px}
+        .brand{gap:3px}
+        .sky{left:22%;width:11vw;top:14%}
+        .crescent{--drift:10vw}
+        .sunlight{--drift:-11vw}
+        .twilight{background-position:100% center;background-size:220% 100%}
+        .player{top:max(10%,66px);right:4%;width:min(20vw,11dvh)}
+        .player .script{font-size:clamp(11px,3.4vw,16px);white-space:nowrap;position:relative;left:-8px}
+        .player .script br,.player .script br+*{display:none}
+        .script{font-size:clamp(20px,5.4vw,30px)}
+        h1{width:95%;left:2.5%;height:min(22dvh,38vw);top:27%}
+        .hint{top:-7%;left:65%}
+        #shortcuts{inset:-25% -4% 26%}
+        #shortcuts button{font-size:clamp(20px,5.7vw,29px);padding:4px}
+        #shortcuts [data-go=about]{right:68%}
+        #shortcuts [data-go=experience]{left:66%}
+        #shortcuts [data-go=projects]{right:76%;top:29%}
+        #shortcuts [data-go=contact]{left:76%;top:29%}
+        #shortcuts svg{width:calc(var(--size)*.23)}
+        .sky,.player{transition:opacity var(--fade-in),visibility 0s}
+        body:not([data-view=home]) :is(.sky,.player){
+          opacity:0;visibility:hidden;pointer-events:none;
+          transition:opacity var(--fade-out),visibility 0s var(--fade-out);
+        }
+        body[data-view=projects] h1{opacity:.45}
+        .project-switch{top:calc(max(18px,env(safe-area-inset-top)) + 54px)}
+        #projects .orbit>:first-child{top:30%;width:52%}
+        #projects .orbit>:nth-child(n+2){top:47%;width:36%}
+        .orbit>*{width:30%;font-size:clamp(12px,3.3vw,16px)}
+        .tile{width:min(16vw,8.6dvh)}
+        .orbit>:nth-child(1){top:26%}
+        .orbit>:nth-child(2){left:20%;top:40%}
+        .orbit>:nth-child(3){left:80%;top:40%}
+        #about,#contact{top:max(13%,78px);bottom:calc(var(--size) + 8px);display:flex;align-items:center;flex-direction:column;gap:12px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent;pointer-events:auto;padding:5px 7vw 10px}
+        #about .left,#about .right,#contact .left,#contact .right{position:static;text-align:center;translate:none;width:auto}
+        #about .left{font-size:min(10vw,6.5dvh)}
+        #about br{display:none}
+        #about h2 small{margin-bottom:10px}
+        #about .right{font-size:clamp(13px,1.85dvh,18px);line-height:1.45}
+        #about h3{font-size:1.12em}
+        .actions{justify-content:center;margin-top:15px}
+        #experience{
+          top:calc(max(18px,env(safe-area-inset-top)) + 52px);bottom:calc(var(--size) + 6px);
+          display:flex;flex-direction:column;padding:4px 6vw;pointer-events:auto;
+        }
+        #experience header,.timeline{position:static;translate:none;width:100%;margin-inline:auto}
+        #experience header{text-align:center;margin-bottom:9px}
+        #experience header small{display:none}
+        #experience h2{font-size:clamp(20px,6vw,34px);margin:0 0 5px}
+        .timeline{position:relative;inset:auto;max-height:none}
+        .timeline summary{line-height:1.3}
+        .timeline summary{padding-block:7px}
+        .timeline summary strong{font-size:1.15em}
+        #contact{justify-content:safe center;gap:0}
+        #contact .right{align-items:center}
+        #contact .copy{font-size:10vw;margin:0}
+        #contact em,.contact-links{position:static;margin:10px auto 0}
+        #contact em{display:block}
+        .contact-links{justify-items:center;gap:7px}
+        .profiles{margin-left:0}
+        #contact .phone{position:static;margin-top:6px}
+      }
+      @media(orientation:portrait) and (max-height:740px){
+        #contact{top:70px;padding-block:0}
+        #contact .copy{font-size:min(9vw,5dvh)}
+        #contact small{margin-bottom:6px}
+        #contact em,.contact-links,#contact .phone{margin-top:4px}
+        .contact-links{gap:3px}
+        #about{top:max(74px,calc(env(safe-area-inset-top) + 54px));gap:6px;padding:3px 5vw}
+        #about h2 small{display:none}
+        #about .left{font-size:min(9vw,5dvh)}
+        #about .right{line-height:1.4}
+        #about .right p{margin:6px 0}
+        #about .actions{margin-top:10px}
+      }
+      @media(prefers-reduced-motion:reduce){
+        *,*::before,*::after{transition:none;animation:none!important}
+        body{--fade-in:.17s;--fade-out:.1s}
+        .figure,.orbit>*,.crescent,.sunlight,body,nav,h1 svg{transition:none}
+        .scenery{transition:none}
+        .reflections{display:none}
+        .sky{--travel:18dvh}
+        .crescent{--drift:3vw}
+        .sunlight{--drift:-3vw}
+        .figure{transform:none}
+      }
+    </style>
+    <svg width="0" height="0" aria-hidden="true" class="defs">
+      <defs>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="arrow" viewBox="0 0 150 76"><path d="M146 72Q108 3 9 15M26 3 7 15l19 9"/></symbol>
+        <symbol id="swoop" viewBox="0 0 150 76"><path d="M146 67Q60 75 8 10m3 22-3-22 21 5"/></symbol>
+      </defs>
+    </svg>
+    <main>
+      <div class="scenery" aria-hidden="true">
+        <div class="morning"></div>
+        <div class="twilight"></div>
+        <div class="stars"></div><div class="reflections"></div>
+        <div class="sky">
+          <svg class="crescent" viewBox="0 0 60 60" aria-hidden="true"><path fill="#fff9df" d="M9 12a24 24 0 1 1 20 43A25 25 0 0 0 9 12"/></svg>
+          <span class="sunlight" aria-hidden="true"></span>
+        </div>
       </div>
-      <a class="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2C11 21 3 13 3 5a2 2 0 0 1 2-2Z"/></svg><span></span></a>
-    </section>
-    <button class="back" data-go="home" inert><svg><use href="#close"/></svg>Close</button>
-    <dialog aria-labelledby="detail-title">
-      <form method="dialog"><button class="icon" aria-label="Close details"><svg><use href="#close"/></svg></button></form>
-      <small></small><h2 id="detail-title"></h2><div class="description"></div>
-      <a class="visit"><span></span><svg><use href="#out"/></svg></a>
-    </dialog>
-    <output role="status"></output>
-  </main>
+      <nav aria-label="Portfolio">
+        <button data-go="home" class="brand" aria-label="Jashwanth, home"><i></i><span>Jashwanth</span><b>JR</b></button>
+        <button data-go="about">About</button>
+        <button data-go="experience">Experience</button>
+        <button data-go="projects">Projects</button>
+        <button data-go="contact">Contact</button>
+      </nav>
+      <h1 aria-label="Jashwanth">
+        <svg viewBox="0 0 1100 280" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x2="0" y2="1">
+              <stop stop-color="white" stop-opacity=".67"/>
+              <stop offset=".48" stop-color="#c8daff" stop-opacity=".32"/>
+              <stop offset="1" stop-color="white" stop-opacity=".63"/>
+            </linearGradient>
+          </defs>
+          <text x="550" y="253" text-anchor="middle" textLength="1090" lengthAdjust="spacingAndGlyphs" fill="url(#glass)" stroke="#fff" stroke-opacity=".28" stroke-width="1.4">JASHWANTH</text>
+        </svg>
+      </h1>
+      <div class="hero">
+        <img class="figure" src="assets/portrait.webp" alt="Jashwanth Reddy Karumudi" draggable="false">
+        <button class="face" aria-expanded="false" aria-controls="shortcuts" aria-label="Show portfolio shortcuts"></button>
+        <span class="hint script"><span>hover me</span><svg viewBox="0 0 65 38"><path d="M60 3Q55 33 5 28m11-10L5 28l13 7"/></svg></span>
+        <div id="shortcuts" hidden>
+          <button class="script" data-go="about">About<svg><use href="#arrow"/></svg></button>
+          <button class="script" data-go="experience">Experience<svg><use href="#arrow"/></svg></button>
+          <button class="script" data-go="projects">Projects<svg><use href="#swoop"/></svg></button>
+          <button class="script" data-go="contact">Contact<svg><use href="#swoop"/></svg></button>
+        </div>
+      </div>
+      <section id="about" inert aria-label="About">
+        <h2 class="left"><small>About</small>Hey, <br>I'm <br>Jashwanth</h2>
+        <div class="right">
+          <h3>Jashwanth Reddy Karumudi</h3>
+          <p>I'm a backend engineer in Hyderabad with 4+ years at Tata Consultancy Services. I build Java and Spring Boot services for telecom and payments.</p>
+          <p>Outside work, I turn live F1 telemetry into race insights and experiment with Spring AI.</p>
+          <div class="actions"><a data-link="resume" download>Résumé ↓</a></div>
+        </div>
+      </section>
+      <section id="experience" inert aria-label="Experience">
+        <header class="left">
+          <small>Experience</small>
+          <h2>Tata Consultancy Services</h2>
+          <p>Hyderabad, India · Dec 2021 – Present</p>
+        </header>
+        <div class="right timeline" data-timeline></div>
+      </section>
+      <section id="projects" inert aria-label="Projects">
+        <div class="project-switch" role="group" aria-label="Project type">
+          <button aria-controls="professional" aria-pressed="true">Professional</button>
+          <button aria-controls="personal" aria-pressed="false">Personal</button>
+        </div>
+        <div class="orbit" id="professional" role="group" aria-label="Professional projects">
+          <button data-detail="vodafone"><span class="tile telecom"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="3"/><path d="M16 11a11 11 0 0 0 0 16m16-16a11 11 0 0 1 0 16M11 6a18 18 0 0 0 0 26M37 6a18 18 0 0 1 0 26M24 22 17 43m7-21 7 21m-11-7h8"/></svg></span>My Vodafone Shop</button>
+          <button data-detail="onesq"><span class="tile qualification"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 20c0 11-16 24-16 24S8 31 8 20a16 16 0 1 1 32 0Z"/><path d="m17 20 5 5 9-10"/></svg></span>OneSQ</button>
+          <button data-detail="payments"><span class="tile payments"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="5"/><path d="M4 18h40M11 31h9m6 0h3"/></svg></span>Payment Service</button>
+        </div>
+        <div class="orbit" id="personal" role="group" aria-label="Personal projects" hidden>
+          <button data-detail="telemetry"><span class="tile race"><svg viewBox="0 0 48 48"><path d="M3 26h9l6-15 8 27 6-21 4 9h9"/></svg></span>F1 Telemetry</button>
+          <button data-detail="commerce"><span class="tile shop"><svg viewBox="0 0 48 48"><path d="m10 15-3 25h34l-3-25ZM17 20V12a7 7 0 0 1 14 0v8"/></svg></span>E-Commerce</button>
+          <button data-detail="springAI"><span class="tile ai"><svg viewBox="0 0 48 48"><path d="M21 6Q23 24 39 25Q23 27 21 44Q19 27 3 25Q19 24 21 6ZM37 3Q38 11 45 12Q38 13 37 21Q36 13 29 12Q36 11 37 3Z" fill="currentColor" stroke="none"/></svg></span>Spring AI &amp; RAG</button>
+        </div>
+      </section>
+      <section id="contact" inert aria-label="Contact">
+        <button class="left copy"><small>Contact</small><span></span></button>
+        <div class="right"><button class="copy"><span></span><em class="script">click to copy</em></button>
+          <div class="contact-links">
+            <a data-link="email">Send email <svg><use href="#out"/></svg></a>
+            <div class="profiles" role="group" aria-label="Social profiles">
+              <a data-link="instagram" aria-label="Instagram" title="Instagram"><span class="tile instagram"></span></a>
+              <a data-link="github" aria-label="GitHub" title="GitHub"><span class="tile github"></span></a>
+              <a data-link="linkedin" aria-label="LinkedIn" title="LinkedIn"><span class="tile linkedin">in</span></a>
+              <a data-link="discord" aria-label="Discord" title="Discord"><span class="tile discord"></span></a>
+            </div>
+          </div>
+        </div>
+        <a class="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 2.5a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2C11 21 3 13 3 5a2 2 0 0 1 2-2Z"/></svg><span></span></a>
+      </section>
+      <button class="back" data-go="home" inert><svg><use href="#close"/></svg>Close</button>
+      <dialog aria-labelledby="detail-title">
+        <form method="dialog"><button class="icon" aria-label="Close details"><svg><use href="#close"/></svg></button></form>
+        <small></small><h2 id="detail-title"></h2><div class="description"></div>
+        <a class="visit"><span></span><svg><use href="#out"/></svg></a>
+      </dialog>
+      <output role="status"></output>
+    </main>
+  </template>
+
+  <script>
+    // Only the selected portfolio's styles, markup and handlers become active.
+    const secondary = location.pathname.toLowerCase() === "/v2";
+    const layout = document.getElementById(secondary ? "secondary" : "primary");
+    const content = layout.content;
+    content.querySelector("[data-timeline]").append(document.getElementById("work-history").content);
+    document.head.append(content.querySelector("style"));
+    document.body.append(content);
+
+    (() => {
+      const root = document.documentElement;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const phases = [
+        {until: 330, name: "night", color: "#06195b"},
+        {until: 420, name: "sunrise", color: "#ffdbb6"},
+        {until: 1020, name: "day", color: "#9bd9ff"},
+        {until: 1140, name: "sunset", color: "#593c70"},
+        {until: 1770, name: "night", color: "#06195b"}
+      ];
+      let timer;
+
+      function syncTheme() {
+        const now = new Date();
+        const minutes = now.getHours() * 60 + now.getMinutes();
+        const phase = phases.find(({until}) => minutes < until);
+        root.dataset.phase = phase.name;
+        root.classList.toggle("day", phase.name === "day" || phase.name === "sunrise");
+        themeColor.content = secondary ? phase.color : getComputedStyle(root).getPropertyValue("--page").trim();
+
+        // Use local calendar time when scheduling across midnight or a clock change.
+        const next = new Date(now);
+        next.setHours(0, phase.until, 0, 0);
+        clearTimeout(timer);
+        timer = setTimeout(syncTheme, next - now);
+      }
+
+      syncTheme();
+      window.addEventListener("pageshow", syncTheme);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncTheme();
+      });
+    })();
+
+    // Use full HTTPS URLs for social profiles.
+    const links = {
+      github: "https://github.com/mrjashwanthreddy",
+      linkedin: "https://linkedin.com/in/jashwanth-java-developer/",
+      email: "mr.jashwanthreddy@gmail.com",
+      phone: "+91 88860 93806",
+      instagram: "https://www.instagram.com/mr.jashwanthreddy/",
+      discord: "https://discord.com/users/489249662348558395",
+      resume: "assets/Jashwanth-Reddy-Karumudi.pdf",
+      telemetry: "https://github.com/mrjashwanthreddy/f1-telemetry-app",
+      commerce: "https://github.com/mrjashwanthreddy/SpringBootEcommerceApplication",
+      springAI: "https://github.com/mrjashwanthreddy/openai"
+    };
+
+    const details = {
+      vodafone: {
+        title:"My Vodafone Shop",label:"TCS · Aug 2025 – Present",link:"resume",
+        items:[
+          ["Java Developer","I adapted Vodafone’s shopping services for TPG and iiNet. I kept the shared Java 21 logic in one place and used MapStruct to translate each brand’s data for external systems."],
+          ["Configuration without downtime","I moved service settings into AWS Systems Manager Parameter Store so we could update them across environments without interrupting active services."]
+        ]
+      },
+      onesq: {
+        title:"OneSQ",label:"TCS · Jan 2023 – Present",link:"resume",
+        items:[
+          ["Module Lead · Service Qualification","I led the design and delivery of a service that checks which network services are available at a customer’s address. Using geocoding to validate addresses reduced escalations by 40%."],
+          ["Performance and reliability","Moving from SOAP to REST improved performance by 35%. I added circuit breakers and monitoring to help maintain 99.9% uptime in production."]
+        ]
+      },
+      payments: {
+        title:"Payment Service Module",label:"TCS · Dec 2021 – Dec 2022",link:"resume",
+        items:[
+          ["Java Developer","I migrated payment applications from on-premises servers to AWS and built Spring Boot prototypes to test new features."],
+          ["Automated file transfers","I used shell scripts and managed file transfers to move payment files from EC2 to S3, replacing manual steps for the team."]
+        ]
+      },
+      telemetry: {
+        title:"F1 Telemetry",label:"Java 21 · Netty · PostgreSQL",
+        items:[
+          ["","My race dashboard decodes 60 telemetry packets per second from the F1 game and tracks each lap as it happens."],
+          ["","A queue separates packet intake from database writes. Batching those writes cut database I/O by 83% while preserving the full lap."]
+        ]
+      },
+      commerce: {
+        title:"E-Commerce",label:"Java 17 · Spring Boot · Resilience4j",
+        items:[
+          ["","I split a shopping platform into independent product, order and inventory services. Spring Cloud Gateway routes requests and checks access tokens."],
+          ["","Circuit breakers, retries and rate limits keep a slow or unavailable service from taking down the rest of the platform."]
+        ]
+      },
+      springAI: {
+        title:"Spring AI & RAG",label:"Spring AI · Java · Vector search",
+        items:[
+          ["","I built a Java application that searches a vector database for relevant documents before an AI model answers a question."],
+          ["","The model can call Java methods to retrieve live data. It returns typed objects that the front end can use directly."]
+        ]
+      }
+    };
+
+    function startPrimary() {
+      for (const [key, project] of Object.entries(details)) {
+        const entry = document.createElement("details");
+        entry.dataset.project = key;
+        entry.name = project.link ? "professional" : "personal";
+        entry.open = !document.getElementById(entry.name).childElementCount;
+        const summary = document.createElement("summary");
+        const title = document.createElement("strong");
+        title.textContent = project.title;
+        summary.append(title, project.label);
+        entry.append(summary);
+        for (const [heading, text] of project.items) {
+          if (heading) {
+            const subtitle = document.createElement("strong");
+            subtitle.textContent = heading;
+            entry.append(subtitle);
+          }
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          entry.append(paragraph);
+        }
+        const link = document.createElement("a");
+        link.dataset.link = project.link ?? key;
+        link.textContent = project.link === "resume" ? "View résumé ↗" : "View on GitHub ↗";
+        entry.append(link);
+        document.getElementById(entry.name).append(entry);
+      }
+
+      for (const anchor of document.querySelectorAll("[data-link]")) {
+        const key = anchor.dataset.link;
+        anchor.href = links[key];
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+      }
+
+      const main = document.querySelector("main");
+      const nav = document.querySelector("nav");
+      const highlight = nav.querySelector(".highlight");
+      const home = document.querySelector('[data-go="home"]');
+      let current = home;
+      let marked;
+
+      function mark(button) {
+        if (button === home) {
+          highlight.style.opacity = "0";
+          marked = null;
+          return;
+        }
+        const left = button.offsetLeft;
+        if (marked && marked !== button) {
+          highlight.dataset.flow = left > marked.offsetLeft ? "right" : "left";
+        } else if (!marked) {
+          delete highlight.dataset.flow;
+        }
+        highlight.style.left = left + "px";
+        highlight.style.right = nav.clientWidth - left - button.offsetWidth + "px";
+        highlight.style.opacity = "1";
+        marked = button;
+      }
+
+      const destinations = [...document.querySelectorAll("[data-go]")];
+      const categories = document.querySelectorAll(".switch button");
+
+      function showProjects(category, key) {
+        const group = category === "personal" ? "personal" : "professional";
+        for (const option of categories) {
+          const id = option.getAttribute("aria-controls");
+          option.setAttribute("aria-pressed", id === group);
+          document.getElementById(id).hidden = id !== group;
+        }
+        const list = document.getElementById(group);
+        const selected = [...list.children].find(entry => entry.dataset.project === key);
+        if (selected) selected.open = true;
+        else if (key === "closed") list.querySelector("details[open]")?.removeAttribute("open");
+        else list.firstElementChild.open = true;
+      }
+
+      function navigate() {
+        const [view, category, key] = location.hash.slice(1).split("/");
+        const button = destinations.find(item => item.dataset.go === view) || home;
+        if (button.dataset.go === "projects") showProjects(category, key);
+        current.removeAttribute("aria-current");
+        current = button;
+        current.setAttribute("aria-current", "page");
+        mark(current);
+        main.dataset.view = current.dataset.go;
+        for (const section of main.querySelectorAll("section")) {
+          section.inert = section.id !== main.dataset.view;
+          if (!section.inert) {
+            section.scrollTop = 0;
+            const list = section.querySelector(".entries");
+            if (list) list.scrollTop = 0;
+          }
+        }
+      }
+
+      for (const button of destinations) {
+        button.setAttribute("aria-controls", button.dataset.go);
+        button.onclick = () => {
+          if (current !== button) location.hash = button.dataset.go;
+        };
+        if (button === home) continue;
+        button.onpointerenter = e => { if (e.pointerType === "mouse") mark(button); };
+        button.onfocus = () => mark(button);
+      }
+      window.addEventListener("hashchange", navigate);
+      navigate();
+      nav.onpointerleave = () => mark(current);
+      nav.onfocusout = event => {
+        if (!nav.contains(event.relatedTarget)) mark(current);
+      };
+      new ResizeObserver(() => mark(marked || current)).observe(nav);
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && current !== home) {
+          home.click();
+          home.focus({preventScroll:true});
+        }
+      });
+
+      for (const button of categories) {
+        button.onclick = () => {
+          if (button.getAttribute("aria-pressed") === "false") {
+            location.hash = "projects/" + button.getAttribute("aria-controls");
+          }
+        };
+      }
+      for (const entry of document.querySelectorAll("details")) {
+        entry.ontoggle = () => {
+          if (entry.closest("[inert], [hidden]")) return;
+          if (entry.dataset.project) {
+            const list = entry.parentElement;
+            const selected = list.querySelector("details[open]");
+            const key = selected?.dataset.project ?? "closed";
+            const suffix = selected === list.firstElementChild ? "" : "/" + key;
+            const category = list.id === "professional" && !suffix ? "" : "/" + list.id;
+            history.replaceState(null, "", "#projects" + category + suffix);
+          }
+          if (entry.open) {
+            entry.scrollIntoView({block:"nearest"});
+          }
+        };
+      }
+
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const water = document.querySelector(".water");
+      water.onclick = event => {
+        if (motion.matches) return;
+        const ripple = document.createElement("i");
+        ripple.style.left = event.offsetX + "px";
+        ripple.style.top = event.offsetY + "px";
+        water.append(ripple);
+        ripple.animate([
+          {transform:"scale(.1)", opacity:.75},
+          {transform:"scale(1)", opacity:0}
+        ], {duration:1300, easing:"ease-out"}).finished.then(() => ripple.remove());
+      };
+
+      const status = document.querySelector("#contact output");
+      let feedbackTimer;
+      for (const button of document.querySelectorAll("[data-copy]")) {
+        const value = links[button.dataset.copy];
+        const label = button.dataset.copy === "email" ? "Email address" : "Phone number";
+        button.textContent = value;
+        button.setAttribute("aria-label", "Copy " + value);
+        button.onclick = async () => {
+          clearTimeout(feedbackTimer);
+          try {
+            await navigator.clipboard.writeText(value);
+            status.textContent = label + " copied";
+          } catch {
+            window.prompt("Copy " + label.toLowerCase(), value);
+          }
+          feedbackTimer = setTimeout(() => status.textContent = "", 2200);
+        };
+      }
+
+      const clock = new Intl.DateTimeFormat("en-US", {
+        hour:"numeric", minute:"2-digit", timeZone:"Asia/Kolkata"
+      });
+      function updateClock() {
+        document.querySelector("time").textContent = clock.format(new Date()) + " IST";
+        setTimeout(updateClock, 60000 - Date.now() % 60000);
+      }
+      updateClock();
+    }
+
+    function startSecondary() {
+      document.title = "Jashwanth Reddy · Backend Engineer";
+      const $ = selector => document.querySelector(selector);
+      const all = selector => [...document.querySelectorAll(selector)];
+      const body = document.body;
+      const dialog = $("dialog");
+      const face = $(".face");
+      const shortcuts = $("#shortcuts");
+      let notification;
+
+      function notify(message) {
+        $("output").textContent = message;
+        clearTimeout(notification);
+        notification = setTimeout(() => $("output").textContent = "", 2400);
+      }
+
+      function setMenu(open) {
+        shortcuts.hidden = !open;
+        face.setAttribute("aria-expanded", open);
+        face.setAttribute("aria-label", open ? "Hide portfolio shortcuts" : "Show portfolio shortcuts");
+      }
+
+      function show(view) {
+        setMenu(false);
+        body.dataset.view = view;
+        for (const section of all("section")) {
+          section.inert = section.id !== view;
+          if (!section.inert) section.scrollTop = 0;
+        }
+        $(".back").inert = view === "home";
+        for (const button of all("nav [data-go]")) {
+          if (button.dataset.go === view) button.setAttribute("aria-current","page");
+          else button.removeAttribute("aria-current");
+        }
+      }
+
+      for (const button of all("[data-go]")) {
+        button.onclick = () => {
+          const view = button.dataset.go;
+          show(view === body.dataset.view ? "home" : view);
+          if (button.closest("#shortcuts") || button.matches(".back"))
+            $('nav [data-go="' + body.dataset.view + '"]').focus({preventScroll:true});
+        };
+      }
+      show("home");
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || dialog.open) return;
+        if (!shortcuts.hidden) {
+          face.focus();
+          setMenu(false);
+        } else {
+          show("home");
+          $(".brand").focus();
+        }
+      });
+
+      const touch = matchMedia("(hover:none)");
+      function hint() {
+        $(".hint span").textContent = touch.matches ? "tap me" : "hover me";
+      }
+      touch.addEventListener("change",hint);
+      hint();
+      face.onpointerenter = event => {
+        if (event.pointerType === "mouse") setMenu(true);
+      };
+      face.onclick = event => setMenu(event.pointerType === "mouse" || shortcuts.hidden);
+      $(".hero").onpointerleave = event => {
+        if (event.pointerType === "mouse" && !shortcuts.contains(document.activeElement)) setMenu(false);
+      };
+      document.addEventListener("pointerdown",event => {
+        if (!event.target.closest(".hero")) setMenu(false);
+      });
+      document.addEventListener("focusin",event => {
+        if (!event.target.closest(".hero")) setMenu(false);
+      });
+      document.addEventListener("pointermove",event => {
+        if (event.pointerType !== "mouse") return;
+        const offset = event.clientX / innerWidth - .5;
+        $(".figure").style.setProperty("--x", offset * 2 + "%");
+        $(".figure").style.setProperty("--tilt", offset * 4 + "deg");
+      });
+
+      for (const [selector,count] of [[".stars",90],[".reflections",36]]) {
+        const container = $(selector);
+        for (let i=0; i<count; i++) {
+          const dot = document.createElement("i");
+          const star = selector === ".stars";
+          if (star && i < 9) dot.className = "bright";
+          const size = dot.className ? 3 : Math.random()*1.6 + .6;
+          Object.assign(dot.style,{
+            width:(star ? size : 5 + Math.random()*12)+"px", height:size+"px",left:Math.random()*100+"%",
+            top:(star ? Math.random()*51 : 80 + Math.random()*18) + "%",
+            animationDelay:-Math.random()*10+"s", animationDuration:3 + Math.random()*5+"s"
+          });
+          container.append(dot);
+        }
+      }
+
+      for (const anchor of all("[data-link]")) {
+        const key = anchor.dataset.link;
+        if (!links[key]) {
+          anchor.classList.add("placeholder");
+          anchor.setAttribute("aria-disabled","true");
+          const soon = document.createElement("small");
+          soon.textContent = "Coming soon";
+          anchor.append(soon);
+          continue;
+        }
+        anchor.href = (key === "email" ? "mailto:" : "") + links[key];
+        if (links[key].startsWith("https:")) {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        }
+      }
+      $(".phone").href = "tel:" + links.phone.replace(/\s/g,"");
+      $(".phone span").textContent = links.phone;
+      const [username,domain] = links.email.split("@");
+      all(".copy").forEach((button,i) => {
+        button.querySelector("span").textContent = i ? "@"+domain : username;
+        button.setAttribute("aria-label","Copy "+links.email);
+        button.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(links.email);
+            notify("Email copied");
+          } catch {
+            window.prompt("Copy my email address",links.email);
+          }
+        };
+      });
+
+      const timeline = $(".timeline");
+      // Show the full list first when there isn't room for an expanded entry.
+      if (timeline.scrollHeight > timeline.clientHeight) {
+        timeline.querySelector("details").open = false;
+      }
+      for (const entry of timeline.querySelectorAll("details")) {
+        entry.addEventListener("toggle", () => {
+          if (entry.open) timeline.scrollTop = entry.offsetTop;
+        });
+      }
+
+      const projectTypes = all(".project-switch button");
+      for (const type of projectTypes) {
+        type.onclick = () => {
+          for (const option of projectTypes) {
+            const active = option === type;
+            option.setAttribute("aria-pressed", active);
+            document.getElementById(option.getAttribute("aria-controls")).hidden = !active;
+          }
+        };
+      }
+
+      for (const button of all("[data-detail]")) {
+        button.onclick = () => {
+          const key = button.dataset.detail;
+          const detail = details[key];
+          $("dialog small").textContent = detail.label;
+          $("#detail-title").textContent = detail.title;
+          $(".description").replaceChildren(...detail.items.map(([title,copy]) => {
+            const paragraph = document.createElement("p");
+            if (title) {
+              const heading = document.createElement("strong");
+              heading.textContent = title;
+              paragraph.append(heading);
+            }
+            paragraph.append(copy);
+            return paragraph;
+          }));
+          const destination = detail.link ?? key;
+          $(".visit").href = links[destination];
+          $(".visit").target = "_blank";
+          $(".visit").rel = "noopener noreferrer";
+          $(".visit span").textContent = destination === "resume" ? "View résumé" : "View on GitHub";
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        };
+      }
+      dialog.onclick = event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      };
+    }
+
+    if (secondary) startSecondary();
+    else startPrimary();
+  </script>
 </body>
 </html>
